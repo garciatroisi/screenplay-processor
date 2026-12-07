@@ -11,7 +11,7 @@ export function KindHelp({ kind }: { kind: LineKind }) {
         {label}
       </p>
       <p>{description}</p>
-      <p className="font-mono text-xs text-stone-500">{example}</p>
+      <p className="font-mono text-xs text-secondary-text">{example}</p>
     </div>
   );
 }

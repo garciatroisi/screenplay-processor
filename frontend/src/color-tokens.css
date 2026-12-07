@@ -1,0 +1,60 @@
+/**
+ * Same token names and dark values as liquid-studio's color-tokens.css, so components carry over unchanged.
+ * Studio has no light theme yet; ours overrides only what changes. The page itself is always paper, so
+ * PageCanvas scopes `data-theme='light'` to it and its line boxes get the colors that read on white.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --lxo-surface-0: #1c1e29;
+  --lxo-surface-1: #232530;
+  --lxo-surface-2: #2b2e3b;
+  --lxo-surface-3: #333540;
+  --lxo-main-border: #4b4c57;
+  --lxo-secondary-border: #333540;
+  --lxo-main-text: #ffffff;
+  --lxo-secondary-text: #9497a8;
+  --lxo-muted-text: #565866;
+
+  --lxo-success: #86efac;
+  --lxo-error: #f87171;
+  --lxo-attention: #fdba74;
+
+  /* One per line type. */
+  --kind-scene-heading: #7fb0dc;
+  --kind-action: #a3a8b3;
+  --kind-character: #a8c97f;
+  --kind-parenthetical: #e39a6e;
+  --kind-dialogue: #e38db2;
+  --kind-transition: #e0b65a;
+  --kind-pagination: #8f8a86;
+  --kind-other: #f87171;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --lxo-surface-0: #f5f5f4;
+  --lxo-surface-1: #ffffff;
+  --lxo-surface-2: #f5f5f4;
+  --lxo-surface-3: #e7e5e4;
+  --lxo-main-border: #d6d3d1;
+  --lxo-secondary-border: #e7e5e4;
+  --lxo-main-text: #1c1917;
+  --lxo-secondary-text: #57534e;
+  --lxo-muted-text: #a8a29e;
+
+  --lxo-success: #15803d;
+  --lxo-error: #b91c1c;
+  --lxo-attention: #b45309;
+
+  --kind-scene-heading: #2f5d84;
+  --kind-action: #6b7280;
+  --kind-character: #5f7a3a;
+  --kind-parenthetical: #b05a2e;
+  --kind-dialogue: #9c4468;
+  --kind-transition: #a97a1f;
+  --kind-pagination: #a8a29e;
+  --kind-other: #dc2626;
+}

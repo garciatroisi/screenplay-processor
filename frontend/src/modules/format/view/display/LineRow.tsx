@@ -27,7 +27,7 @@ export function LineRow({ text, leading, trailing, selected, rowRef, onOpen }: P
       ref={rowRef}
       role="button"
       tabIndex={0}
-      className={cn('group flex w-full cursor-pointer items-baseline gap-2 px-3 py-1 hover:bg-stone-100', selected && 'bg-stone-200')}
+      className={cn('group flex w-full cursor-pointer items-baseline gap-2 px-3 py-1 hover:bg-surface-2', selected && 'bg-surface-3')}
       onClick={open}
       onKeyDown={(event) => {
         if (event.key === 'Enter') onOpen();

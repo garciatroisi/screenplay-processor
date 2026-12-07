@@ -20,7 +20,7 @@ export function KindFilter({ script, hiddenKinds, onToggle }: Props) {
   }
 
   return (
-    <div className="flex flex-wrap gap-1.5 border-b border-stone-200 p-3">
+    <div className="flex flex-wrap gap-1.5 border-b border-secondary-border p-3">
       {(Object.keys(KIND_STYLES) as LineKind[])
         .filter((kind) => counts.has(kind))
         .map((kind) => (
@@ -36,7 +36,7 @@ export function KindFilter({ script, hiddenKinds, onToggle }: Props) {
           >
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: KIND_STYLES[kind].color }} />
             {KIND_STYLES[kind].label}
-            <span className="text-stone-500">{counts.get(kind)}</span>
+            <span className="text-secondary-text">{counts.get(kind)}</span>
           </button>
           </Tooltip>
         ))}

@@ -1,5 +1,27 @@
 @import 'tailwindcss';
+@import './color-tokens.css';
+
+/* `inline` makes utilities reference the variables directly, so a theme switch needs no rebuild. */
+@theme inline {
+  --color-surface-0: var(--lxo-surface-0);
+  --color-surface-1: var(--lxo-surface-1);
+  --color-surface-2: var(--lxo-surface-2);
+  --color-surface-3: var(--lxo-surface-3);
+  --color-main-border: var(--lxo-main-border);
+  --color-secondary-border: var(--lxo-secondary-border);
+  --color-main-text: var(--lxo-main-text);
+  --color-secondary-text: var(--lxo-secondary-text);
+  --color-muted-text: var(--lxo-muted-text);
+
+  --color-success: var(--lxo-success);
+  --color-error: var(--lxo-error);
+  --color-error-bg: color-mix(in oklab, var(--lxo-error) 12%, transparent);
+  --color-attention: var(--lxo-attention);
+  --color-attention-bg: color-mix(in oklab, var(--lxo-attention) 15%, transparent);
+  /* The scene the open page belongs to. */
+  --color-highlight-bg: color-mix(in oklab, var(--kind-scene-heading) 15%, transparent);
+}
 
 body {
-  @apply bg-stone-100 text-stone-900 antialiased;
+  @apply bg-surface-0 text-main-text antialiased;
 }

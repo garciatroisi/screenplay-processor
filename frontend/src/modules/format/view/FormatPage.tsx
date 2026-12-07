@@ -2,6 +2,7 @@ import { AlertTriangle, ChevronLeft, ChevronRight, FileUp, Loader2 } from 'lucid
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 
 import { cn } from '../../../utils/cn.ts';
+import { ThemeToggle } from '../../../view/display/ThemeToggle.tsx';
 
 import type { LineKind } from '@backend/modules/screenplay-parsing/model/line-kind.type.ts';
 import type { Scene } from '@backend/modules/screenplay-parsing/model/scene.type.ts';
@@ -84,19 +85,20 @@ export function FormatPage() {
 
   return (
     <div className="flex h-screen flex-col" onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
-      <header className="flex items-center gap-4 border-b border-stone-300 bg-white px-5 py-3">
+      <header className="flex items-center gap-4 border-b border-main-border bg-surface-1 px-5 py-3">
         <h1 className="font-semibold">Screenplay format</h1>
-        <span className="truncate text-sm text-stone-600">
+        <span className="truncate text-sm text-secondary-text">
           {state.status === 'ready' && `${state.script.file}.pdf · ${pageCount} pages · ${String(state.script.row.tool)}`}
           {state.status === 'loading' && `Reading ${state.name}…`}
         </span>
         <button
           type="button"
-          className="ml-auto flex items-center gap-2 rounded-md bg-stone-900 px-3 py-1.5 text-sm text-white hover:bg-stone-700"
+          className="ml-auto flex items-center gap-2 rounded-md bg-main-text px-3 py-1.5 text-sm text-surface-0 hover:opacity-90"
           onClick={() => input.current?.click()}
         >
           <FileUp size={16} /> Open PDF
         </button>
+        <ThemeToggle />
         <input
           ref={input}
           type="file"
@@ -112,12 +114,12 @@ export function FormatPage() {
 
       {state.status === 'idle' && <DropTarget />}
       {state.status === 'loading' && (
-        <div className="flex flex-1 items-center justify-center gap-2 text-stone-600">
+        <div className="flex flex-1 items-center justify-center gap-2 text-secondary-text">
           <Loader2 className="animate-spin" size={18} /> Parsing {state.name}…
         </div>
       )}
       {state.status === 'error' && (
-        <div className="m-6 flex items-start gap-2 rounded-md bg-red-50 p-4 text-red-800">
+        <div className="m-6 flex items-start gap-2 rounded-md bg-error-bg p-4 text-error">
           <AlertTriangle size={18} /> {state.message}
         </div>
       )}
@@ -128,22 +130,22 @@ export function FormatPage() {
 
           <main className="flex min-h-0 flex-col overflow-hidden">
             {state.script.row.needs_ocr === true && (
-              <div className="flex items-center gap-2 bg-amber-100 px-4 py-2 text-sm text-amber-900">
+              <div className="flex items-center gap-2 bg-attention-bg px-4 py-2 text-sm text-attention">
                 <AlertTriangle size={16} /> No readable text layer: this script needs OCR. Showing the pages only.
               </div>
             )}
-            <nav className="flex items-center justify-center gap-3 border-b border-stone-200 py-2 text-sm">
-              <button type="button" className="rounded p-1 hover:bg-stone-200" onClick={() => goTo(pageIndex - 1)}>
+            <nav className="flex items-center justify-center gap-3 border-b border-secondary-border py-2 text-sm">
+              <button type="button" className="rounded p-1 hover:bg-surface-2" onClick={() => goTo(pageIndex - 1)}>
                 <ChevronLeft size={18} />
               </button>
               Page
               <input
-                className="w-14 rounded border border-stone-300 px-1 text-center"
+                className="w-14 rounded border border-main-border px-1 text-center"
                 value={pageIndex + 1}
                 onChange={(event) => goTo(Number(event.target.value) - 1)}
               />
               of {pageCount}
-              <button type="button" className="rounded p-1 hover:bg-stone-200" onClick={() => goTo(pageIndex + 1)}>
+              <button type="button" className="rounded p-1 hover:bg-surface-2" onClick={() => goTo(pageIndex + 1)}>
                 <ChevronRight size={18} />
               </button>
             </nav>
@@ -160,13 +162,13 @@ export function FormatPage() {
             </div>
           </main>
 
-          <aside className="flex min-h-0 flex-col border-l border-stone-300 bg-white">
-            <div className="flex border-b border-stone-200 text-sm">
+          <aside className="flex min-h-0 flex-col border-l border-main-border bg-surface-1">
+            <div className="flex border-b border-secondary-border text-sm">
               {TABS.map(([name, label]) => (
                 <button
                   key={name}
                   type="button"
-                  className={cn('flex-1 py-2', tab === name ? 'border-b-2 border-stone-900 font-semibold' : 'text-stone-500')}
+                  className={cn('flex-1 py-2', tab === name ? 'border-b-2 border-main-text font-semibold' : 'text-secondary-text')}
                   onClick={() => setTab(name)}
                 >
                   {name === 'scenes' ? `${label} (${state.script.scenes.length})` : label}

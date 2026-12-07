@@ -37,7 +37,7 @@ export function KindBrowser({ script, onOpen }: Props) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex flex-wrap gap-1.5 border-b border-stone-200 p-3">
+      <div className="flex flex-wrap gap-1.5 border-b border-secondary-border p-3">
         {(Object.keys(KIND_STYLES) as LineKind[])
           .filter((k) => counts.has(k))
           .map((k) => (
@@ -46,19 +46,19 @@ export function KindBrowser({ script, onOpen }: Props) {
                 type="button"
                 className={cn(
                   'flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs',
-                  k === kind ? 'text-white' : 'bg-white',
+                  k === kind ? 'text-surface-0' : 'bg-surface-1',
                 )}
                 style={{ borderColor: KIND_STYLES[k].color, backgroundColor: k === kind ? KIND_STYLES[k].color : undefined }}
                 onClick={() => setKind(k)}
               >
                 {KIND_STYLES[k].label}
-                <span className={k === kind ? 'text-white/80' : 'text-stone-500'}>{counts.get(k)}</span>
+                <span className={k === kind ? 'text-surface-0/80' : 'text-secondary-text'}>{counts.get(k)}</span>
               </button>
             </Tooltip>
           ))}
       </div>
 
-      <div className="flex items-center justify-between border-b border-stone-200 px-3 py-2 text-xs text-stone-600">
+      <div className="flex items-center justify-between border-b border-secondary-border px-3 py-2 text-xs text-secondary-text">
         <span>
           {grouped ? `${entries.length} distinct of ${total} lines` : `${total} lines`} on {pageCount}{' '}
           {pageCount === 1 ? 'page' : 'pages'}
@@ -73,7 +73,7 @@ export function KindBrowser({ script, onOpen }: Props) {
       </div>
 
       {entries.length === 0 ? (
-        <p className="p-4 text-sm text-stone-500">No lines of this type.</p>
+        <p className="p-4 text-sm text-secondary-text">No lines of this type.</p>
       ) : (
         <ol className="min-h-0 flex-1 overflow-auto py-1 text-sm">
           {entries.map((entry) => (
@@ -81,10 +81,10 @@ export function KindBrowser({ script, onOpen }: Props) {
               <LineRow
                 text={entry.text}
                 onOpen={() => onOpen(entry.page, entry.line)}
-                leading={<span className="w-12 shrink-0 text-xs text-stone-500">p. {entry.page + 1}</span>}
+                leading={<span className="w-12 shrink-0 text-xs text-secondary-text">p. {entry.page + 1}</span>}
                 trailing={
                   grouped && (
-                    <span className="shrink-0 text-xs text-stone-500" title={`Pages ${formatPages(entry.pages)}`}>
+                    <span className="shrink-0 text-xs text-secondary-text" title={`Pages ${formatPages(entry.pages)}`}>
                       ×{entry.count}
                     </span>
                   )

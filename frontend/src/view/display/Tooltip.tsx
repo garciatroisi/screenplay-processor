@@ -206,7 +206,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
               }}
               className={getTransformClass()}
             >
-              <div className="max-w-xs rounded-md border border-stone-300 bg-white px-3 py-2 text-left text-sm text-stone-800 leading-relaxed shadow-xl">
+              <div className="max-w-xs rounded-md border border-main-border bg-surface-1 px-3 py-2 text-left text-sm text-main-text leading-relaxed shadow-xl">
                 {content}
               </div>
             </motion.div>

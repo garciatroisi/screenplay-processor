@@ -34,7 +34,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({ value, label, className 
       aria-label={copied ? 'Copied' : 'Copy'}
       title={copied ? 'Copied' : 'Copy'}
       className={cn(
-        'flex shrink-0 items-center gap-1 rounded-full p-0.5 text-stone-400 transition-colors hover:text-stone-900',
+        'flex shrink-0 items-center gap-1 rounded-full p-0.5 text-muted-text transition-colors hover:text-main-text',
         className,
       )}
     >

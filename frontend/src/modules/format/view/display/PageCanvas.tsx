@@ -57,11 +57,12 @@ export function PageCanvas({ pdf, pageIndex, page, layout, hiddenKinds, selected
 
   return (
     <div
+      data-theme="light"
       className="relative mx-auto bg-white shadow-md"
       style={{ width: page.width * PAGE_SCALE, height: page.height * PAGE_SCALE }}
     >
       <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
-      {renderError && <p className="absolute inset-x-0 top-4 text-center text-sm text-red-700">{renderError}</p>}
+      {renderError && <p className="absolute inset-x-0 top-4 text-center text-sm text-error">{renderError}</p>}
 
       {layout &&
         COLUMNS.map(([column, kind]) => {
@@ -90,7 +91,7 @@ export function PageCanvas({ pdf, pageIndex, page, layout, hiddenKinds, selected
               width: (line.right - line.x) * PAGE_SCALE,
               height: (BOX_ASCENT + BOX_DESCENT) * lineHeight * PAGE_SCALE,
               borderColor: color,
-              backgroundColor: `${color}22`,
+              backgroundColor: `color-mix(in oklab, ${color} 13%, transparent)`,
               ['--tw-ring-color' as string]: color,
             }}
             onClick={() => onSelect(i)}

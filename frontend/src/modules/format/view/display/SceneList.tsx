@@ -11,7 +11,7 @@ type Props = {
 /** Every scene with its place, time, pages, and who speaks in it. Scenes on the current page are marked. */
 export function SceneList({ scenes, pageIndex, onOpen }: Props) {
   if (!scenes.length) {
-    return <p className="p-4 text-sm text-stone-500">No scene headings found.</p>;
+    return <p className="p-4 text-sm text-secondary-text">No scene headings found.</p>;
   }
 
   return (
@@ -21,18 +21,18 @@ export function SceneList({ scenes, pageIndex, onOpen }: Props) {
           <button
             type="button"
             className={cn(
-              'w-full border-b border-stone-100 px-3 py-2 text-left hover:bg-stone-100',
-              scene.start.page <= pageIndex && pageIndex <= scene.lastPage && 'bg-sky-50',
+              'w-full border-b border-secondary-border px-3 py-2 text-left hover:bg-surface-2',
+              scene.start.page <= pageIndex && pageIndex <= scene.lastPage && 'bg-highlight-bg',
             )}
             onClick={() => onOpen(scene)}
           >
             <div className="flex items-baseline gap-2">
-              <span className="w-8 shrink-0 text-xs text-stone-500">{scene.number ?? scene.index}</span>
-              {scene.intExt && <span className="rounded bg-stone-200 px-1 text-[10px] font-semibold">{scene.intExt}</span>}
+              <span className="w-8 shrink-0 text-xs text-secondary-text">{scene.number ?? scene.index}</span>
+              {scene.intExt && <span className="rounded bg-surface-3 px-1 text-[10px] font-semibold">{scene.intExt}</span>}
               <span className="truncate font-medium">{scene.location}</span>
-              <span className="ml-auto shrink-0 text-xs text-stone-500">{scene.time ?? '—'}</span>
+              <span className="ml-auto shrink-0 text-xs text-secondary-text">{scene.time ?? '—'}</span>
             </div>
-            <div className="mt-1 flex items-baseline gap-2 pl-10 text-xs text-stone-600">
+            <div className="mt-1 flex items-baseline gap-2 pl-10 text-xs text-secondary-text">
               <span className="shrink-0">
                 p. {scene.start.page + 1}
                 {scene.lastPage > scene.start.page && `–${scene.lastPage + 1}`}

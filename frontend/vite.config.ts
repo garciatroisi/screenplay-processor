@@ -7,7 +7,12 @@ import { pdfjsAssets } from './vite/pdfjs-assets.plugin.ts';
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), pdfjsAssets()],
-  resolve: { alias: { '@backend': fileURLToPath(new URL('../backend/src', import.meta.url)) } },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@backend': fileURLToPath(new URL('../backend/src', import.meta.url)),
+    },
+  },
   server: {
     host: 'localhost',
     port: 5199,
