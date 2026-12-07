@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Source screenplays and derived artifacts (copyrighted / large binaries)
+in0/*.pdf
+raw_txt/*.txt
+out/*.json
+format_txt/
+viewer.html
+
+# TypeScript tool
+node_modules/
+.yarn/
+metrics-ts/

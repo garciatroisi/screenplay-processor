@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Breakdown — Script Segment Viewer</title>
+<style>
+  /* ---- tokens: light = a page on a desk, dark = a page glowing in a dark room ---- */
+  :root {
+    --ground: #e7e3d5;
+    --panel: #fbfaf5;
+    --panel-2: #f1ede0;
+    --ink: #201d17;
+    --muted: #55503f;
+    --border: #d6d0bd;
+    --accent: #2f5d84;
+    --accent-ink: #f5f8fb;
+
+    /* revision-page palette: real shooting scripts print each revision on a
+       different colored page (white, blue, pink, yellow, green, goldenrod...)
+       so nobody on set holds a stale page. borrowed here to color-code
+       element types instead of a single arbitrary accent. */
+    --t-heading: #2f5d84;    /* blue pages   */
+    --t-heading-bg: rgba(47,93,132,.10);
+    --t-dialogue: #9c4468;   /* pink pages   */
+    --t-dialogue-bg: rgba(156,68,104,.09);
+    --t-character: #5f7a3a;  /* green pages  */
+    --t-transition: #a97a1f; /* goldenrod    */
+    --t-transition-bg: rgba(169,122,31,.12);
+    --t-action: var(--ink);  /* white pages = the unmarked original */
+    --t-location: #6a4f9c;   /* salmon-adjacent hue kept distinct from heading blue */
+    --t-mention: #b05a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #15161a;
+      --panel: #1d1f24;
+      --panel-2: #24262c;
+      --ink: #f3f1ea;
+      --muted: #c2c0b7;
+      --border: #3d3f47;
+      --accent: #6fa8dc;
+      --accent-ink: #0d1620;
+
+      --t-heading: #6fa8dc;
+      --t-heading-bg: rgba(111,168,220,.14);
+      --t-dialogue: #d98bab;
+      --t-dialogue-bg: rgba(217,139,171,.12);
+      --t-character: #9ec46c;
+      --t-transition: #d9ad5c;
+      --t-transition-bg: rgba(217,173,92,.14);
+      --t-action: var(--ink);
+      --t-location: #a893d1;
+      --t-mention: #d68f63;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #15161a;
+    --panel: #1d1f24;
+    --panel-2: #24262c;
+    --ink: #f3f1ea;
+    --muted: #c2c0b7;
+    --border: #3d3f47;
+    --accent: #6fa8dc;
+    --accent-ink: #0d1620;
+
+    --t-heading: #6fa8dc;
+    --t-heading-bg: rgba(111,168,220,.14);
+    --t-dialogue: #d98bab;
+    --t-dialogue-bg: rgba(217,139,171,.12);
+    --t-character: #9ec46c;
+    --t-transition: #d9ad5c;
+    --t-transition-bg: rgba(217,173,92,.14);
+    --t-action: var(--ink);
+    --t-location: #a893d1;
+    --t-mention: #d68f63;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  /* themed scrollbars — default OS chrome clashes with both palettes */
+  * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 14px/1.55 ui-monospace, "SF Mono", "Courier New", Consolas, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene { transition: transform .15s ease, box-shadow .15s ease; }
+    .scene-head { transition: background-color .12s ease; }
+  }
+
+  a { color: var(--accent); }
+  button, select, input { font-family: inherit; }
+  ::selection { background: var(--t-heading-bg); }
+
+  /* ---------- masthead ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .wordmark {
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+  }
+  .wordmark small {
+    display: block;
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  #script-select {
+    background: var(--panel-2);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    max-width: 46vw;
+  }
+  #load-own {
+    margin-left: auto;
+    font-size: 11.5px;
+    letter-spacing: .4px;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 3px;
+    padding: 6px 10px;
+    cursor: pointer;
+    background: transparent;
+  }
+  #load-own:hover { color: var(--ink); border-color: var(--accent); }
+  #fileInput { display: none; }
+
+  /* ---------- layout ---------- */
+  #layout { display: flex; align-items: flex-start; }
+  #sidebar {
+    width: 268px;
+    flex-shrink: 0;
+    padding: 18px 16px 40px;
+    position: sticky;
+    top: 57px;
+    max-height: calc(100vh - 57px);
+    overflow-y: auto;
+  }
+  #main { flex: 1; min-width: 0; padding: 18px 20px 60px; max-width: 900px; }
+
+  @media (max-width: 860px) {
+    #layout { flex-direction: column; }
+    #sidebar {
+      width: 100%;
+      position: static;
+      max-height: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    #main { max-width: 100%; padding: 16px 14px 60px; }
+  }
+
+  .side-block { margin-bottom: 20px; }
+  .side-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .side-caption {
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: -4px 0 8px;
+  }
+  #slugline-title { font-size: 15px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  #slugline-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+  .legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; padding: 3px 0; color: var(--muted);
+  }
+  .legend-item .n { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .swatch { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  #filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  #filters button {
+    font-size: 10.5px;
+    letter-spacing: .3px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  #filters button.active { background: var(--panel-2); color: var(--ink); border-color: currentColor; }
+
+  .taglist { font-size: 12px; max-height: 200px; overflow-y: auto; }
+  .taglist .row {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding: 3px 0; color: var(--ink); border-bottom: 1px dotted var(--border);
+  }
+  .taglist .row .n { color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .taglist .more { color: var(--muted); font-size: 11px; padding-top: 4px; }
+
+  .warn {
+    font-size: 11px; color: var(--t-transition); background: var(--t-transition-bg);
+    border-radius: 3px; padding: 8px 9px; line-height: 1.5;
+  }
+
+  /* ---------- scenes ---------- */
+  #empty { color: var(--muted); font-size: 13px; margin-top: 40px; text-align: center; }
+
+  .scene {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .scene-head {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .scene-head:hover { background: var(--panel-2); }
+  .scene-num {
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    width: 26px;
+    flex-shrink: 0;
+  }
+  .scene-slug {
+    color: var(--t-heading);
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: .3px;
+    text-wrap: balance;
+  }
+  .scene-caret { margin-left: auto; color: var(--muted); font-size: 10px; flex-shrink: 0; }
+  .scene.collapsed .scene-body { display: none; }
+  .scene-body {
+    padding: 4px 16px 14px 52px;
+    display: flex; flex-direction: column; gap: 9px;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 860px) {
+    .scene-body { padding-left: 30px; }
+  }
+
+  .seg { font-size: 13px; }
+  .seg .tag {
+    display: inline-block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+  .seg.action { color: var(--t-action); }
+  .seg.action .content { white-space: pre-wrap; }
+
+  .seg.dialogue { border-left: 2px solid var(--t-dialogue); padding-left: 10px; }
+  .seg.dialogue .tag { background: var(--t-dialogue-bg); color: var(--t-dialogue); }
+  .seg.dialogue .char-name { color: var(--t-character); font-weight: 700; margin-right: 6px; }
+  .seg.dialogue .paren { color: var(--muted); font-style: italic; }
+  .seg.dialogue .content { white-space: pre-wrap; }
+
+  .seg.transition {
+    text-align: right; font-style: italic; color: var(--t-transition);
+    font-size: 11.5px; letter-spacing: .3px;
+  }
+  .seg.transition .tag { background: var(--t-transition-bg); }
+
+  .sub-heading {
+    color: var(--t-heading); opacity: .8; font-size: 11.5px;
+    padding-top: 2px; margin-top: -2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">BREAKDOWN<small>scene-by-scene script segments</small></div>
+  <select id="script-select"></select>
+  <button id="load-own">Load your own JSON…</button>
+  <input id="fileInput" type="file" accept=".json" />
+</header>
+
+<div id="layout">
+  <div id="sidebar">
+    <div class="side-block">
+      <div class="side-label">Script</div>
+      <div id="slugline-title"></div>
+      <div id="slugline-sub"></div>
+    </div>
+    <div class="side-block" id="warn-block" style="display:none">
+      <div class="warn" id="warn-text"></div>
+    </div>
+    <div class="side-block">
+      <div class="side-label">Elements</div>
+      <div id="legend"></div>
+    </div>
+    <div class="side-block">
+      <div class="side-label">Filter</div>
+      <div id="filters"></div>
+    </div>
+    <div class="side-block">
+      <div class="side-label">Cast</div>
+      <div class="taglist" id="cast"></div>
+    </div>
+    <div class="side-block">
+      <div class="side-label">Locations</div>
+      <div class="side-caption">Slugline locations (INT./EXT.), from the actual heading grammar.</div>
+      <div class="taglist" id="locations"></div>
+    </div>
+    <div class="side-block">
+      <div class="side-label">World &amp; props</div>
+      <div class="side-caption">ALL-CAPS nouns in action lines — the same convention used for a real props/SFX breakdown. Heuristic, not verified entity typing.</div>
+      <div class="taglist" id="mentions"></div>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="empty">Loading…</div>
+  </div>
+</div>
+
+<script>
+const EMBEDDED = /*__EMBEDDED_DATA__*/{}/*__END_EMBEDDED_DATA__*/;
+
+const TYPE_META = {
+  shot_heading:    { label: "heading",    color: "var(--t-heading)" },
+  dialogue:        { label: "dialogue",   color: "var(--t-dialogue)" },
+  stage_direction: { label: "action",     color: "var(--t-action)" },
+  transition:      { label: "transition", color: "var(--t-transition)" },
+};
+
+const KNOWN_ISSUES = {
+  "Moonstruck": "This source PDF is a printed webpage, with one uniform indent for action, character, and dialogue alike. The parser tells types apart by indentation, so almost everything here falls back to action with no dialogue detected — a limitation of the source, not the parser."
+};
+
+const TAGLIST_LIMIT = 40;
+
+let currentData = null;
+let activeFilters = new Set(Object.keys(TYPE_META));
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+
+function renderTaglist(el, entries, emptyLabel) {
+  if (!entries.length) {
+    el.innerHTML = `<div style="color:var(--muted)">${emptyLabel}</div>`;
+    return;
+  }
+  const shown = entries.slice(0, TAGLIST_LIMIT);
+  const rows = shown.map(([name, n]) =>
+    `<div class="row"><span>${escapeHtml(name)}</span><span class="n">${n}</span></div>`
+  ).join("");
+  const more = entries.length > TAGLIST_LIMIT
+    ? `<div class="more">+ ${entries.length - TAGLIST_LIMIT} more in the JSON</div>`
+    : "";
+  el.innerHTML = rows + more;
+}
+
+const select = document.getElementById("script-select");
+Object.keys(EMBEDDED).forEach((name) => {
+  const opt = document.createElement("option");
+  opt.value = name;
+  opt.textContent = name;
+  select.appendChild(opt);
+});
+select.addEventListener("change", () => {
+  currentData = EMBEDDED[select.value];
+  render(select.value);
+});
+
+document.getElementById("load-own").addEventListener("click", () => fileInput.click());
+const fileInput = document.getElementById("fileInput");
+fileInput.addEventListener("change", (e) => {
+  if (e.target.files[0]) loadFile(e.target.files[0]);
+});
+
+function loadFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      currentData = JSON.parse(reader.result);
+      select.value = "";
+      render(file.name);
+    } catch (err) {
+      alert("Invalid JSON: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function renderSidebar(data, label) {
+  const byType = {};
+  data.segments.forEach((s) => (byType[s.type] = (byType[s.type] || 0) + 1));
+
+  document.getElementById("slugline-title").textContent = data.title || label;
+  document.getElementById("slugline-sub").textContent =
+    `${data.source_file || label} · ${data.segment_count} segments`;
+
+  const warnBlock = document.getElementById("warn-block");
+  const issue = KNOWN_ISSUES[label];
+  if (issue) {
+    warnBlock.style.display = "block";
+    document.getElementById("warn-text").textContent = issue;
+  } else {
+    warnBlock.style.display = "none";
+  }
+
+  document.getElementById("legend").innerHTML = Object.entries(byType)
+    .map(([type, count]) => {
+      const meta = TYPE_META[type] || { label: type, color: "var(--muted)" };
+      return `<div class="legend-item">
+        <span class="swatch" style="background:${meta.color}"></span>
+        ${meta.label}<span class="n">${count}</span>
+      </div>`;
+    })
+    .join("");
+
+  document.getElementById("filters").innerHTML = Object.keys(byType)
+    .map((type) => `<button data-type="${type}" class="active">${(TYPE_META[type] || {}).label || type}</button>`)
+    .join("");
+  document.querySelectorAll("#filters button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = btn.dataset.type;
+      btn.classList.toggle("active");
+      activeFilters.has(t) ? activeFilters.delete(t) : activeFilters.add(t);
+      renderTree(currentData);
+    });
+  });
+
+  const cast = Object.entries(data.characters || {}).sort((a, b) => b[1] - a[1]);
+  renderTaglist(document.getElementById("cast"), cast, "No dialogue detected.");
+
+  const locations = Object.entries(data.locations || {}).sort((a, b) => b[1] - a[1]);
+  renderTaglist(document.getElementById("locations"), locations, "No locations detected.");
+
+  const mentions = Object.entries(data.capitalized_mentions || {}).sort((a, b) => b[1] - a[1]);
+  renderTaglist(document.getElementById("mentions"), mentions, "No capitalized mentions detected.");
+}
+
+function renderSegment(seg) {
+  if (!activeFilters.has(seg.type)) return "";
+
+  if (seg.type === "dialogue" && seg.dialogue) {
+    const d = seg.dialogue;
+    const mod = d.character.modifier ? ` (${escapeHtml(d.character.modifier)})` : "";
+    const paren = d.parenthetical ? `<div class="paren">${escapeHtml(d.parenthetical)}</div>` : "";
+    return `<div class="seg dialogue">
+      <span class="tag">dialogue</span>
+      <span class="char-name">${escapeHtml(d.character.name)}${mod}</span>
+      ${paren}
+      <div class="content">${escapeHtml(d.text)}</div>
+    </div>`;
+  }
+
+  if (seg.type === "transition" && seg.transition) {
+    return `<div class="seg transition"><span class="tag">transition</span>${escapeHtml(seg.transition.text)}</div>`;
+  }
+
+  if (seg.type === "shot_heading") {
+    const label = (seg.heading && seg.heading.raw_text) || seg.content;
+    return `<div class="sub-heading">↳ ${escapeHtml(label)}</div>`;
+  }
+
+  if (!seg.content) return "";
+  return `<div class="seg action"><span class="tag">action</span><span class="content">${escapeHtml(seg.content)}</span></div>`;
+}
+
+function renderTree(data) {
+  const childrenByParent = {};
+  data.segments.forEach((s) => {
+    if (s.parent_segment_id !== null && s.parent_segment_id !== undefined) {
+      (childrenByParent[s.parent_segment_id] ||= []).push(s);
+    }
+  });
+  const roots = data.segments.filter((s) => s.parent_segment_id === null || s.parent_segment_id === undefined);
+
+  const main = document.getElementById("main");
+  if (!roots.length) {
+    main.innerHTML = `<div id="empty">No segments to show.</div>`;
+    return;
+  }
+
+  let sceneCounter = 0;
+  const cards = roots.map((root) => {
+    const children = childrenByParent[root.id] || [];
+    const isScene = root.type === "shot_heading" && root.heading;
+
+    if (!isScene) {
+      const body = renderSegment(root);
+      if (!body) return "";
+      return `<div class="scene"><div class="scene-body" style="border-top:none;padding-left:16px">${body}</div></div>`;
+    }
+
+    sceneCounter += 1;
+    const bodyHtml = children.map(renderSegment).join("");
+    if (!activeFilters.has("shot_heading") && !bodyHtml) return "";
+
+    return `
+      <div class="scene">
+        <div class="scene-head" onclick="this.parentElement.classList.toggle('collapsed')">
+          <span class="scene-num">${String(sceneCounter).padStart(3, "0")}</span>
+          <span class="scene-slug">${escapeHtml(root.heading.raw_text)}</span>
+          <span class="scene-caret">▾</span>
+        </div>
+        <div class="scene-body">${bodyHtml || '<span style="color:var(--muted)">(no content)</span>'}</div>
+      </div>`;
+  });
+
+  main.innerHTML = cards.join("") || `<div id="empty">No segments to show with the current filters.</div>`;
+}
+
+function render(label) {
+  activeFilters = new Set(Object.keys(TYPE_META));
+  renderSidebar(currentData, label);
+  renderTree(currentData);
+}
+
+const firstKey = Object.keys(EMBEDDED)[0];
+if (firstKey) {
+  select.value = firstKey;
+  currentData = EMBEDDED[firstKey];
+  render(firstKey);
+} else {
+  document.getElementById("empty").textContent = "No embedded data. Load a JSON with the button above.";
+}
+</script>
+</body>
+</html>

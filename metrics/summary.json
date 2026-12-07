@@ -1,0 +1,2942 @@
+{
+  "all": {
+    "scripts": 300,
+    "needs_ocr": 56,
+    "measured": 244,
+    "pages": {
+      "n": 244,
+      "median": 118.0,
+      "p10": 72.0,
+      "p90": 164.0,
+      "top": [
+        [
+          118,
+          9
+        ],
+        [
+          119,
+          8
+        ],
+        [
+          97,
+          6
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 244,
+      "pct_true": 81.6
+    },
+    "starts_fade_in": {
+      "n": 244,
+      "pct_true": 32.8
+    },
+    "ends_fade_out": {
+      "n": 244,
+      "pct_true": 70.9
+    },
+    "act_markers": {
+      "n": 244,
+      "pct_true": 2.5
+    },
+    "headings": {
+      "n": 244,
+      "median": 119.5,
+      "p10": 22.0,
+      "p90": 229.5,
+      "top": [
+        [
+          0,
+          18
+        ],
+        [
+          78,
+          4
+        ],
+        [
+          123,
+          4
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 226,
+      "median": 1.0,
+      "p10": 0.9917,
+      "p90": 1.0,
+      "pct_holds": 97.3
+    },
+    "heading_int_period": {
+      "n": 226,
+      "median": 1.0,
+      "p10": 0.983,
+      "p90": 1.0,
+      "pct_holds": 94.2
+    },
+    "heading_time_of_day": {
+      "n": 226,
+      "median": 0.8625,
+      "p10": 0.0622,
+      "p90": 0.9905999999999999,
+      "pct_holds": 30.1
+    },
+    "heading_scene_numbers": {
+      "n": 226,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 32.3
+    },
+    "heading_at_action_col": {
+      "n": 226,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 73.0
+    },
+    "grid_found": {
+      "n": 244,
+      "pct_true": 96.3
+    },
+    "grid_order": {
+      "n": 244,
+      "pct_true": 96.3
+    },
+    "paren_between": {
+      "n": 231,
+      "pct_true": 93.5
+    },
+    "cue_offset": {
+      "n": 235,
+      "median": 22,
+      "p10": 20.0,
+      "p90": 31.4,
+      "top": [
+        [
+          20,
+          88
+        ],
+        [
+          23,
+          21
+        ],
+        [
+          22,
+          19
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 231,
+      "median": 15,
+      "p10": 14.0,
+      "p90": 23.0,
+      "top": [
+        [
+          14,
+          99
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          20,
+          18
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 235,
+      "median": 10,
+      "p10": 10.0,
+      "p90": 16.0,
+      "top": [
+        [
+          10,
+          117
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          11,
+          14
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 235,
+      "median": 0.866,
+      "p10": 0.4266,
+      "p90": 0.9618,
+      "pct_holds": 20.9
+    },
+    "dialogue_consistency": {
+      "n": 235,
+      "median": 0.93,
+      "p10": 0.4868,
+      "p90": 1.0,
+      "pct_holds": 44.7
+    },
+    "grid_coverage": {
+      "n": 244,
+      "median": 0.8935,
+      "p10": 0.37,
+      "p90": 0.9730000000000001,
+      "pct_holds": 27.0
+    },
+    "dialogue_width_p90": {
+      "n": 233,
+      "median": 35.0,
+      "p10": 33.0,
+      "p90": 43.6,
+      "top": [
+        [
+          34.0,
+          59
+        ],
+        [
+          35.0,
+          47
+        ],
+        [
+          36.0,
+          30
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 244,
+      "median": 60.0,
+      "p10": 57.0,
+      "p90": 75.0,
+      "top": [
+        [
+          60.0,
+          76
+        ],
+        [
+          61.0,
+          30
+        ],
+        [
+          59.0,
+          17
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 244,
+      "pct_true": 57.8
+    },
+    "uses_os": {
+      "n": 244,
+      "pct_true": 69.3
+    },
+    "uses_oc": {
+      "n": 244,
+      "pct_true": 11.9
+    },
+    "uses_contd": {
+      "n": 244,
+      "pct_true": 79.5
+    },
+    "uses_more": {
+      "n": 244,
+      "pct_true": 66.8
+    },
+    "uses_continued": {
+      "n": 244,
+      "pct_true": 23.4
+    },
+    "transitions": {
+      "n": 244,
+      "median": 7.0,
+      "p10": 0.5,
+      "p90": 71.5,
+      "top": [
+        [
+          1,
+          35
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          2,
+          19
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 220,
+      "median": 0.9404999999999999,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 47.7
+    },
+    "page_numbers": {
+      "n": 244,
+      "median": 0.9795,
+      "p10": 0.0,
+      "p90": 0.994,
+      "pct_holds": 56.1
+    },
+    "page_number_top": {
+      "n": 175,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "pct_holds": 90.9
+    },
+    "page_number_period": {
+      "n": 175,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 87.4
+    },
+    "lines_per_page": {
+      "n": 244,
+      "median": 40.0,
+      "p10": 35.0,
+      "p90": 43.0,
+      "top": [
+        [
+          40,
+          40
+        ],
+        [
+          39,
+          35
+        ],
+        [
+          38,
+          26
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 234,
+      "median": 0.565,
+      "p10": 0.029000000000000005,
+      "p90": 0.8845000000000001,
+      "pct_holds": 3.8
+    }
+  },
+  "kind:film": {
+    "scripts": 278,
+    "needs_ocr": 50,
+    "measured": 228,
+    "pages": {
+      "n": 228,
+      "median": 119.0,
+      "p10": 85.9,
+      "p90": 166.0,
+      "top": [
+        [
+          118,
+          9
+        ],
+        [
+          119,
+          8
+        ],
+        [
+          106,
+          5
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 228,
+      "pct_true": 82.9
+    },
+    "starts_fade_in": {
+      "n": 228,
+      "pct_true": 32.9
+    },
+    "ends_fade_out": {
+      "n": 228,
+      "pct_true": 71.1
+    },
+    "act_markers": {
+      "n": 228,
+      "pct_true": 0.0
+    },
+    "headings": {
+      "n": 228,
+      "median": 123.0,
+      "p10": 21.8,
+      "p90": 231.4,
+      "top": [
+        [
+          0,
+          18
+        ],
+        [
+          123,
+          4
+        ],
+        [
+          124,
+          4
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 210,
+      "median": 1.0,
+      "p10": 0.9911000000000001,
+      "p90": 1.0,
+      "pct_holds": 97.1
+    },
+    "heading_int_period": {
+      "n": 210,
+      "median": 1.0,
+      "p10": 0.9766999999999999,
+      "p90": 1.0,
+      "pct_holds": 93.8
+    },
+    "heading_time_of_day": {
+      "n": 210,
+      "median": 0.85,
+      "p10": 0.048299999999999996,
+      "p90": 0.9899000000000001,
+      "pct_holds": 29.5
+    },
+    "heading_scene_numbers": {
+      "n": 210,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 32.9
+    },
+    "heading_at_action_col": {
+      "n": 210,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 72.4
+    },
+    "grid_found": {
+      "n": 228,
+      "pct_true": 96.1
+    },
+    "grid_order": {
+      "n": 228,
+      "pct_true": 96.1
+    },
+    "paren_between": {
+      "n": 215,
+      "pct_true": 93.0
+    },
+    "cue_offset": {
+      "n": 219,
+      "median": 22,
+      "p10": 20.0,
+      "p90": 31.0,
+      "top": [
+        [
+          20,
+          81
+        ],
+        [
+          23,
+          21
+        ],
+        [
+          22,
+          19
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 215,
+      "median": 15,
+      "p10": 14.0,
+      "p90": 23.0,
+      "top": [
+        [
+          14,
+          93
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          20,
+          16
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 219,
+      "median": 10,
+      "p10": 10.0,
+      "p90": 16.0,
+      "top": [
+        [
+          10,
+          110
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          11,
+          12
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 219,
+      "median": 0.863,
+      "p10": 0.43099999999999994,
+      "p90": 0.96,
+      "pct_holds": 19.6
+    },
+    "dialogue_consistency": {
+      "n": 219,
+      "median": 0.922,
+      "p10": 0.48200000000000004,
+      "p90": 1.0,
+      "pct_holds": 43.4
+    },
+    "grid_coverage": {
+      "n": 228,
+      "median": 0.893,
+      "p10": 0.36889999999999995,
+      "p90": 0.9730000000000001,
+      "pct_holds": 26.8
+    },
+    "dialogue_width_p90": {
+      "n": 217,
+      "median": 35.0,
+      "p10": 33.0,
+      "p90": 43.2,
+      "top": [
+        [
+          34.0,
+          54
+        ],
+        [
+          35.0,
+          44
+        ],
+        [
+          36.0,
+          30
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 228,
+      "median": 60.0,
+      "p10": 57.0,
+      "p90": 75.0,
+      "top": [
+        [
+          60.0,
+          72
+        ],
+        [
+          61.0,
+          27
+        ],
+        [
+          59.0,
+          16
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 228,
+      "pct_true": 56.1
+    },
+    "uses_os": {
+      "n": 228,
+      "pct_true": 68.9
+    },
+    "uses_oc": {
+      "n": 228,
+      "pct_true": 12.3
+    },
+    "uses_contd": {
+      "n": 228,
+      "pct_true": 78.9
+    },
+    "uses_more": {
+      "n": 228,
+      "pct_true": 66.7
+    },
+    "uses_continued": {
+      "n": 228,
+      "pct_true": 22.4
+    },
+    "transitions": {
+      "n": 228,
+      "median": 7.0,
+      "p10": 0.9,
+      "p90": 74.2,
+      "top": [
+        [
+          1,
+          32
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          4,
+          16
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 206,
+      "median": 0.9359999999999999,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 46.6
+    },
+    "page_numbers": {
+      "n": 228,
+      "median": 0.98,
+      "p10": 0.0,
+      "p90": 0.994,
+      "pct_holds": 55.7
+    },
+    "page_number_top": {
+      "n": 162,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "pct_holds": 90.7
+    },
+    "page_number_period": {
+      "n": 162,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 87.0
+    },
+    "lines_per_page": {
+      "n": 228,
+      "median": 40.0,
+      "p10": 35.0,
+      "p90": 43.0,
+      "top": [
+        [
+          40,
+          39
+        ],
+        [
+          39,
+          30
+        ],
+        [
+          41.0,
+          24
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 218,
+      "median": 0.553,
+      "p10": 0.0,
+      "p90": 0.8678000000000001,
+      "pct_holds": 3.2
+    }
+  },
+  "kind:tv_pilot": {
+    "scripts": 22,
+    "needs_ocr": 6,
+    "measured": 16,
+    "pages": {
+      "n": 16,
+      "median": 65.0,
+      "p10": 43.1,
+      "p90": 97.0,
+      "top": [
+        [
+          97,
+          2
+        ],
+        [
+          67,
+          2
+        ],
+        [
+          61,
+          2
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 16,
+      "pct_true": 62.5
+    },
+    "starts_fade_in": {
+      "n": 16,
+      "pct_true": 31.2
+    },
+    "ends_fade_out": {
+      "n": 16,
+      "pct_true": 68.8
+    },
+    "act_markers": {
+      "n": 16,
+      "pct_true": 37.5
+    },
+    "headings": {
+      "n": 16,
+      "median": 68.5,
+      "p10": 21.3,
+      "p90": 109.8,
+      "top": [
+        [
+          58,
+          2
+        ],
+        [
+          69,
+          2
+        ],
+        [
+          142,
+          1
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 16,
+      "median": 1.0,
+      "p10": 0.9961,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "heading_int_period": {
+      "n": 16,
+      "median": 1.0,
+      "p10": 0.9958,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "heading_time_of_day": {
+      "n": 16,
+      "median": 0.9205000000000001,
+      "p10": 0.6176999999999999,
+      "p90": 1.0,
+      "pct_holds": 37.5
+    },
+    "heading_scene_numbers": {
+      "n": 16,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 25.0
+    },
+    "heading_at_action_col": {
+      "n": 16,
+      "median": 1.0,
+      "p10": 0.25129999999999997,
+      "p90": 1.0,
+      "pct_holds": 81.2
+    },
+    "grid_found": {
+      "n": 16,
+      "pct_true": 100.0
+    },
+    "grid_order": {
+      "n": 16,
+      "pct_true": 100.0
+    },
+    "paren_between": {
+      "n": 16,
+      "pct_true": 100.0
+    },
+    "cue_offset": {
+      "n": 16,
+      "median": 21.0,
+      "p10": 20.0,
+      "p90": 37.3,
+      "top": [
+        [
+          20,
+          7
+        ],
+        [
+          27,
+          2
+        ],
+        [
+          21,
+          2
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 16,
+      "median": 15.0,
+      "p10": 13.7,
+      "p90": 27.2,
+      "top": [
+        [
+          14,
+          6
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          20,
+          2
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 16,
+      "median": 11.0,
+      "p10": 10.0,
+      "p90": 19.2,
+      "top": [
+        [
+          10,
+          7
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          11,
+          2
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 16,
+      "median": 0.9035,
+      "p10": 0.32039999999999996,
+      "p90": 0.9743999999999999,
+      "pct_holds": 37.5
+    },
+    "dialogue_consistency": {
+      "n": 16,
+      "median": 0.9835,
+      "p10": 0.48129999999999995,
+      "p90": 1.0,
+      "pct_holds": 62.5
+    },
+    "grid_coverage": {
+      "n": 16,
+      "median": 0.9125000000000001,
+      "p10": 0.4584,
+      "p90": 0.985,
+      "pct_holds": 31.2
+    },
+    "dialogue_width_p90": {
+      "n": 16,
+      "median": 35.0,
+      "p10": 33.7,
+      "p90": 48.51,
+      "top": [
+        [
+          34.0,
+          5
+        ],
+        [
+          35.0,
+          3
+        ],
+        [
+          37.0,
+          3
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 16,
+      "median": 61.0,
+      "p10": 58.1,
+      "p90": 99.0,
+      "top": [
+        [
+          60.0,
+          4
+        ],
+        [
+          61.0,
+          3
+        ],
+        [
+          66.0,
+          2
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 16,
+      "pct_true": 81.2
+    },
+    "uses_os": {
+      "n": 16,
+      "pct_true": 75.0
+    },
+    "uses_oc": {
+      "n": 16,
+      "pct_true": 6.2
+    },
+    "uses_contd": {
+      "n": 16,
+      "pct_true": 87.5
+    },
+    "uses_more": {
+      "n": 16,
+      "pct_true": 68.8
+    },
+    "uses_continued": {
+      "n": 16,
+      "pct_true": 37.5
+    },
+    "transitions": {
+      "n": 16,
+      "median": 2.0,
+      "p10": 0.0,
+      "p90": 58.4,
+      "top": [
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 14,
+      "median": 1.0,
+      "p10": 0.5,
+      "p90": 1.0,
+      "pct_holds": 64.3
+    },
+    "page_numbers": {
+      "n": 16,
+      "median": 0.976,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 62.5
+    },
+    "page_number_top": {
+      "n": 13,
+      "median": 1.0,
+      "p10": 0.4,
+      "p90": 1.0,
+      "pct_holds": 92.3
+    },
+    "page_number_period": {
+      "n": 13,
+      "median": 1.0,
+      "p10": 0.4,
+      "p90": 1.0,
+      "pct_holds": 92.3
+    },
+    "lines_per_page": {
+      "n": 16,
+      "median": 39.0,
+      "p10": 37.7,
+      "p90": 43.65,
+      "top": [
+        [
+          39,
+          5
+        ],
+        [
+          38.0,
+          3
+        ],
+        [
+          42.0,
+          1
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 16,
+      "median": 0.8165,
+      "p10": 0.39180000000000004,
+      "p90": 0.9649999999999999,
+      "pct_holds": 12.5
+    }
+  },
+  "tool:final_draft": {
+    "scripts": 69,
+    "needs_ocr": 0,
+    "measured": 69,
+    "pages": {
+      "n": 69,
+      "median": 108,
+      "p10": 79.0,
+      "p90": 154.0,
+      "top": [
+        [
+          127,
+          3
+        ],
+        [
+          86,
+          3
+        ],
+        [
+          107,
+          3
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 69,
+      "pct_true": 89.9
+    },
+    "starts_fade_in": {
+      "n": 69,
+      "pct_true": 27.5
+    },
+    "ends_fade_out": {
+      "n": 69,
+      "pct_true": 69.6
+    },
+    "act_markers": {
+      "n": 69,
+      "pct_true": 1.4
+    },
+    "headings": {
+      "n": 69,
+      "median": 113,
+      "p10": 42.0,
+      "p90": 201.0,
+      "top": [
+        [
+          84,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          100,
+          2
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 67,
+      "median": 1.0,
+      "p10": 0.9928000000000001,
+      "p90": 1.0,
+      "pct_holds": 97.0
+    },
+    "heading_int_period": {
+      "n": 67,
+      "median": 1.0,
+      "p10": 0.9914,
+      "p90": 1.0,
+      "pct_holds": 98.5
+    },
+    "heading_time_of_day": {
+      "n": 67,
+      "median": 0.898,
+      "p10": 0.0632,
+      "p90": 1.0,
+      "pct_holds": 34.3
+    },
+    "heading_scene_numbers": {
+      "n": 67,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 41.8
+    },
+    "heading_at_action_col": {
+      "n": 67,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 64.2
+    },
+    "grid_found": {
+      "n": 69,
+      "pct_true": 100.0
+    },
+    "grid_order": {
+      "n": 69,
+      "pct_true": 100.0
+    },
+    "paren_between": {
+      "n": 69,
+      "pct_true": 88.4
+    },
+    "cue_offset": {
+      "n": 69,
+      "median": 20,
+      "p10": 20.0,
+      "p90": 25.0,
+      "top": [
+        [
+          20,
+          44
+        ],
+        [
+          23,
+          8
+        ],
+        [
+          25,
+          5
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 69,
+      "median": 14,
+      "p10": 14.0,
+      "p90": 19.0,
+      "top": [
+        [
+          14,
+          42
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          15,
+          4
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 69,
+      "median": 10,
+      "p10": 10.0,
+      "p90": 15.0,
+      "top": [
+        [
+          10,
+          45
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          15,
+          6
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 69,
+      "median": 0.874,
+      "p10": 0.4779999999999999,
+      "p90": 0.9629999999999999,
+      "pct_holds": 21.7
+    },
+    "dialogue_consistency": {
+      "n": 69,
+      "median": 0.93,
+      "p10": 0.514,
+      "p90": 0.991,
+      "pct_holds": 42.0
+    },
+    "grid_coverage": {
+      "n": 69,
+      "median": 0.902,
+      "p10": 0.394,
+      "p90": 0.975,
+      "pct_holds": 23.2
+    },
+    "dialogue_width_p90": {
+      "n": 68,
+      "median": 35.0,
+      "p10": 34.0,
+      "p90": 40.0,
+      "top": [
+        [
+          35.0,
+          27
+        ],
+        [
+          34.0,
+          26
+        ],
+        [
+          40.0,
+          4
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 69,
+      "median": 60.0,
+      "p10": 59.0,
+      "p90": 66.0,
+      "top": [
+        [
+          60.0,
+          23
+        ],
+        [
+          61.0,
+          13
+        ],
+        [
+          59.0,
+          10
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 69,
+      "pct_true": 58.0
+    },
+    "uses_os": {
+      "n": 69,
+      "pct_true": 82.6
+    },
+    "uses_oc": {
+      "n": 69,
+      "pct_true": 17.4
+    },
+    "uses_contd": {
+      "n": 69,
+      "pct_true": 94.2
+    },
+    "uses_more": {
+      "n": 69,
+      "pct_true": 84.1
+    },
+    "uses_continued": {
+      "n": 69,
+      "pct_true": 11.6
+    },
+    "transitions": {
+      "n": 69,
+      "median": 4,
+      "p10": 0.0,
+      "p90": 46.0,
+      "top": [
+        [
+          1,
+          14
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 60,
+      "median": 0.916,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 45.0
+    },
+    "page_numbers": {
+      "n": 69,
+      "median": 0.989,
+      "p10": 0.0,
+      "p90": 0.994,
+      "pct_holds": 81.2
+    },
+    "page_number_top": {
+      "n": 59,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "pct_holds": 98.3
+    },
+    "page_number_period": {
+      "n": 59,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "pct_holds": 96.6
+    },
+    "lines_per_page": {
+      "n": 69,
+      "median": 39.0,
+      "p10": 37.0,
+      "p90": 43.0,
+      "top": [
+        [
+          38,
+          14
+        ],
+        [
+          39.0,
+          13
+        ],
+        [
+          40,
+          10
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 69,
+      "median": 0.535,
+      "p10": 0.0,
+      "p90": 0.8800000000000001,
+      "pct_holds": 4.3
+    }
+  },
+  "tool:movie_magic": {
+    "scripts": 9,
+    "needs_ocr": 0,
+    "measured": 9,
+    "pages": {
+      "n": 9,
+      "median": 128,
+      "p10": 72.0,
+      "p90": 157.0,
+      "top": [
+        [
+          119,
+          1
+        ],
+        [
+          150,
+          1
+        ],
+        [
+          123,
+          1
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 9,
+      "pct_true": 88.9
+    },
+    "starts_fade_in": {
+      "n": 9,
+      "pct_true": 55.6
+    },
+    "ends_fade_out": {
+      "n": 9,
+      "pct_true": 88.9
+    },
+    "act_markers": {
+      "n": 9,
+      "pct_true": 0.0
+    },
+    "headings": {
+      "n": 9,
+      "median": 156,
+      "p10": 63.0,
+      "p90": 261.0,
+      "top": [
+        [
+          104,
+          1
+        ],
+        [
+          261,
+          1
+        ],
+        [
+          251,
+          1
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 9,
+      "median": 1.0,
+      "p10": 0.9960000000000001,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "heading_int_period": {
+      "n": 9,
+      "median": 1.0,
+      "p10": 0.9879999999999999,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "heading_time_of_day": {
+      "n": 9,
+      "median": 0.923,
+      "p10": 0.0,
+      "p90": 0.992,
+      "pct_holds": 44.4
+    },
+    "heading_scene_numbers": {
+      "n": 9,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 44.4
+    },
+    "heading_at_action_col": {
+      "n": 9,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "grid_found": {
+      "n": 9,
+      "pct_true": 100.0
+    },
+    "grid_order": {
+      "n": 9,
+      "pct_true": 100.0
+    },
+    "paren_between": {
+      "n": 9,
+      "pct_true": 100.0
+    },
+    "cue_offset": {
+      "n": 9,
+      "median": 22,
+      "p10": 22.0,
+      "p90": 25.0,
+      "top": [
+        [
+          22,
+          5
+        ],
+        [
+          25,
+          4
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 9,
+      "median": 14,
+      "p10": 14.0,
+      "p90": 17.0,
+      "top": [
+        [
+          14,
+          5
+        ],
+        [
+          17,
+          4
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 9,
+      "median": 10,
+      "p10": 10.0,
+      "p90": 13.0,
+      "top": [
+        [
+          10,
+          6
+        ],
+        [
+          13,
+          3
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 9,
+      "median": 0.779,
+      "p10": 0.556,
+      "p90": 0.938,
+      "pct_holds": 0.0
+    },
+    "dialogue_consistency": {
+      "n": 9,
+      "median": 0.791,
+      "p10": 0.566,
+      "p90": 0.9890000000000001,
+      "pct_holds": 22.2
+    },
+    "grid_coverage": {
+      "n": 9,
+      "median": 0.846,
+      "p10": 0.702,
+      "p90": 0.969,
+      "pct_holds": 22.2
+    },
+    "dialogue_width_p90": {
+      "n": 9,
+      "median": 36.0,
+      "p10": 32.0,
+      "p90": 36.0,
+      "top": [
+        [
+          36.0,
+          6
+        ],
+        [
+          34.0,
+          2
+        ],
+        [
+          32.0,
+          1
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 9,
+      "median": 60.0,
+      "p10": 57.0,
+      "p90": 61.0,
+      "top": [
+        [
+          60.0,
+          5
+        ],
+        [
+          59.0,
+          1
+        ],
+        [
+          57.0,
+          1
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 9,
+      "pct_true": 55.6
+    },
+    "uses_os": {
+      "n": 9,
+      "pct_true": 66.7
+    },
+    "uses_oc": {
+      "n": 9,
+      "pct_true": 0.0
+    },
+    "uses_contd": {
+      "n": 9,
+      "pct_true": 100.0
+    },
+    "uses_more": {
+      "n": 9,
+      "pct_true": 100.0
+    },
+    "uses_continued": {
+      "n": 9,
+      "pct_true": 44.4
+    },
+    "transitions": {
+      "n": 9,
+      "median": 14,
+      "p10": 0.0,
+      "p90": 177.0,
+      "top": [
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 8,
+      "median": 0.8625,
+      "p10": 0.30200000000000005,
+      "p90": 1.0006,
+      "pct_holds": 50.0
+    },
+    "page_numbers": {
+      "n": 9,
+      "median": 0.986,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 55.6
+    },
+    "page_number_top": {
+      "n": 5,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "page_number_period": {
+      "n": 5,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "lines_per_page": {
+      "n": 9,
+      "median": 40,
+      "p10": 36.0,
+      "p90": 42.0,
+      "top": [
+        [
+          40.0,
+          3
+        ],
+        [
+          39,
+          2
+        ],
+        [
+          41.0,
+          2
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 9,
+      "median": 0.6,
+      "p10": 0.0,
+      "p90": 0.8949999999999999,
+      "pct_holds": 0.0
+    }
+  },
+  "tool:other": {
+    "scripts": 117,
+    "needs_ocr": 24,
+    "measured": 93,
+    "pages": {
+      "n": 93,
+      "median": 118,
+      "p10": 65.2,
+      "p90": 174.2,
+      "top": [
+        [
+          118,
+          6
+        ],
+        [
+          119,
+          3
+        ],
+        [
+          122,
+          3
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 93,
+      "pct_true": 74.2
+    },
+    "starts_fade_in": {
+      "n": 93,
+      "pct_true": 31.2
+    },
+    "ends_fade_out": {
+      "n": 93,
+      "pct_true": 66.7
+    },
+    "act_markers": {
+      "n": 93,
+      "pct_true": 3.2
+    },
+    "headings": {
+      "n": 93,
+      "median": 111,
+      "p10": 8.2,
+      "p90": 242.6,
+      "top": [
+        [
+          0,
+          7
+        ],
+        [
+          78,
+          3
+        ],
+        [
+          96,
+          3
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 86,
+      "median": 1.0,
+      "p10": 0.9991,
+      "p90": 1.0,
+      "pct_holds": 98.8
+    },
+    "heading_int_period": {
+      "n": 86,
+      "median": 1.0,
+      "p10": 0.983,
+      "p90": 1.0,
+      "pct_holds": 93.0
+    },
+    "heading_time_of_day": {
+      "n": 86,
+      "median": 0.883,
+      "p10": 0.013300000000000001,
+      "p90": 0.9899000000000001,
+      "pct_holds": 36.0
+    },
+    "heading_scene_numbers": {
+      "n": 86,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 24.4
+    },
+    "heading_at_action_col": {
+      "n": 86,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 77.9
+    },
+    "grid_found": {
+      "n": 93,
+      "pct_true": 94.6
+    },
+    "grid_order": {
+      "n": 93,
+      "pct_true": 94.6
+    },
+    "paren_between": {
+      "n": 86,
+      "pct_true": 96.5
+    },
+    "cue_offset": {
+      "n": 88,
+      "median": 21.0,
+      "p10": 20.0,
+      "p90": 30.1,
+      "top": [
+        [
+          20,
+          35
+        ],
+        [
+          22,
+          8
+        ],
+        [
+          26,
+          7
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 86,
+      "median": 15.0,
+      "p10": 14.0,
+      "p90": 25.2,
+      "top": [
+        [
+          14,
+          40
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          17,
+          6
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 88,
+      "median": 10.0,
+      "p10": 9.0,
+      "p90": 17.1,
+      "top": [
+        [
+          10,
+          45
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          7,
+          4
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 88,
+      "median": 0.896,
+      "p10": 0.46420000000000006,
+      "p90": 0.9761999999999998,
+      "pct_holds": 25.0
+    },
+    "dialogue_consistency": {
+      "n": 88,
+      "median": 0.9615,
+      "p10": 0.4384,
+      "p90": 1.0,
+      "pct_holds": 55.7
+    },
+    "grid_coverage": {
+      "n": 93,
+      "median": 0.913,
+      "p10": 0.374,
+      "p90": 0.9756,
+      "pct_holds": 33.3
+    },
+    "dialogue_width_p90": {
+      "n": 88,
+      "median": 35.0,
+      "p10": 33.0,
+      "p90": 42.0,
+      "top": [
+        [
+          34.0,
+          20
+        ],
+        [
+          35.0,
+          14
+        ],
+        [
+          36.0,
+          14
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 93,
+      "median": 60.0,
+      "p10": 56.4,
+      "p90": 73.2,
+      "top": [
+        [
+          60.0,
+          35
+        ],
+        [
+          61.0,
+          10
+        ],
+        [
+          59.0,
+          5
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 93,
+      "pct_true": 59.1
+    },
+    "uses_os": {
+      "n": 93,
+      "pct_true": 67.7
+    },
+    "uses_oc": {
+      "n": 93,
+      "pct_true": 12.9
+    },
+    "uses_contd": {
+      "n": 93,
+      "pct_true": 75.3
+    },
+    "uses_more": {
+      "n": 93,
+      "pct_true": 63.4
+    },
+    "uses_continued": {
+      "n": 93,
+      "pct_true": 22.6
+    },
+    "transitions": {
+      "n": 93,
+      "median": 7,
+      "p10": 0.0,
+      "p90": 87.0,
+      "top": [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          8
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 83,
+      "median": 0.9,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 42.2
+    },
+    "page_numbers": {
+      "n": 93,
+      "median": 0.976,
+      "p10": 0.0,
+      "p90": 0.9972,
+      "pct_holds": 54.8
+    },
+    "page_number_top": {
+      "n": 64,
+      "median": 1.0,
+      "p10": 0.75,
+      "p90": 1.0,
+      "pct_holds": 90.6
+    },
+    "page_number_period": {
+      "n": 64,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 85.9
+    },
+    "lines_per_page": {
+      "n": 93,
+      "median": 39,
+      "p10": 34.0,
+      "p90": 44.0,
+      "top": [
+        [
+          40.0,
+          18
+        ],
+        [
+          41.0,
+          11
+        ],
+        [
+          37,
+          10
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 88,
+      "median": 0.605,
+      "p10": 0.0469,
+      "p90": 0.913,
+      "pct_holds": 4.5
+    }
+  },
+  "tool:scan": {
+    "scripts": 34,
+    "needs_ocr": 20,
+    "measured": 14,
+    "pages": {
+      "n": 14,
+      "median": 104.5,
+      "p10": 56.5,
+      "p90": 173.0,
+      "top": [
+        [
+          102,
+          1
+        ],
+        [
+          106,
+          1
+        ],
+        [
+          100,
+          1
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 14,
+      "pct_true": 78.6
+    },
+    "starts_fade_in": {
+      "n": 14,
+      "pct_true": 7.1
+    },
+    "ends_fade_out": {
+      "n": 14,
+      "pct_true": 50.0
+    },
+    "act_markers": {
+      "n": 14,
+      "pct_true": 7.1
+    },
+    "headings": {
+      "n": 14,
+      "median": 81.5,
+      "p10": 0.0,
+      "p90": 208.0,
+      "top": [
+        [
+          0,
+          2
+        ],
+        [
+          94,
+          1
+        ],
+        [
+          35,
+          1
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 12,
+      "median": 0.9904999999999999,
+      "p10": 0.6872,
+      "p90": 1.0,
+      "pct_holds": 75.0
+    },
+    "heading_int_period": {
+      "n": 12,
+      "median": 0.987,
+      "p10": 0.5039,
+      "p90": 1.0,
+      "pct_holds": 83.3
+    },
+    "heading_time_of_day": {
+      "n": 12,
+      "median": 0.673,
+      "p10": 0.0129,
+      "p90": 0.9302999999999999,
+      "pct_holds": 0.0
+    },
+    "heading_scene_numbers": {
+      "n": 12,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 25.0
+    },
+    "heading_at_action_col": {
+      "n": 12,
+      "median": 0.623,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 41.7
+    },
+    "grid_found": {
+      "n": 14,
+      "pct_true": 92.9
+    },
+    "grid_order": {
+      "n": 14,
+      "pct_true": 92.9
+    },
+    "paren_between": {
+      "n": 13,
+      "pct_true": 76.9
+    },
+    "cue_offset": {
+      "n": 13,
+      "median": 35,
+      "p10": 14.0,
+      "p90": 43.8,
+      "top": [
+        [
+          36,
+          2
+        ],
+        [
+          35,
+          2
+        ],
+        [
+          31,
+          1
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 13,
+      "median": 23,
+      "p10": 10.0,
+      "p90": 34.6,
+      "top": [
+        [
+          20,
+          2
+        ],
+        [
+          29,
+          2
+        ],
+        [
+          23,
+          1
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 13,
+      "median": 18,
+      "p10": 7.2,
+      "p90": 21.6,
+      "top": [
+        [
+          21,
+          3
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          16,
+          1
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 13,
+      "median": 0.374,
+      "p10": 0.26480000000000004,
+      "p90": 0.7006,
+      "pct_holds": 0.0
+    },
+    "dialogue_consistency": {
+      "n": 13,
+      "median": 0.5,
+      "p10": 0.30720000000000003,
+      "p90": 0.7142,
+      "pct_holds": 0.0
+    },
+    "grid_coverage": {
+      "n": 14,
+      "median": 0.3725,
+      "p10": 0.1425,
+      "p90": 0.703,
+      "pct_holds": 0.0
+    },
+    "dialogue_width_p90": {
+      "n": 13,
+      "median": 49.0,
+      "p10": 17.04,
+      "p90": 78.47999999999999,
+      "top": [
+        [
+          37.0,
+          2
+        ],
+        [
+          52.5,
+          1
+        ],
+        [
+          51.6,
+          1
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 14,
+      "median": 87.0,
+      "p10": 64.0,
+      "p90": 113.5,
+      "top": [
+        [
+          115.0,
+          1
+        ],
+        [
+          73.0,
+          1
+        ],
+        [
+          108.0,
+          1
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 14,
+      "pct_true": 50.0
+    },
+    "uses_os": {
+      "n": 14,
+      "pct_true": 50.0
+    },
+    "uses_oc": {
+      "n": 14,
+      "pct_true": 14.3
+    },
+    "uses_contd": {
+      "n": 14,
+      "pct_true": 57.1
+    },
+    "uses_more": {
+      "n": 14,
+      "pct_true": 42.9
+    },
+    "uses_continued": {
+      "n": 14,
+      "pct_true": 35.7
+    },
+    "transitions": {
+      "n": 14,
+      "median": 3.5,
+      "p10": 0.5,
+      "p90": 113.5,
+      "top": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          16,
+          1
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 13,
+      "median": 1.0,
+      "p10": 0.36920000000000003,
+      "p90": 1.0,
+      "pct_holds": 84.6
+    },
+    "page_numbers": {
+      "n": 14,
+      "median": 0.8654999999999999,
+      "p10": 0.0,
+      "p90": 0.976,
+      "pct_holds": 21.4
+    },
+    "page_number_top": {
+      "n": 12,
+      "median": 1.0,
+      "p10": 0.0462,
+      "p90": 1.0,
+      "pct_holds": 75.0
+    },
+    "page_number_period": {
+      "n": 12,
+      "median": 0.9855,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 58.3
+    },
+    "lines_per_page": {
+      "n": 14,
+      "median": 40.0,
+      "p10": 28.0,
+      "p90": 44.0,
+      "top": [
+        [
+          38,
+          3
+        ],
+        [
+          44.0,
+          3
+        ],
+        [
+          40.0,
+          2
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 13,
+      "median": 0.385,
+      "p10": 0.0332,
+      "p90": 0.9456,
+      "pct_holds": 7.7
+    }
+  },
+  "tool:unknown": {
+    "scripts": 28,
+    "needs_ocr": 12,
+    "measured": 16,
+    "pages": {
+      "n": 16,
+      "median": 133.0,
+      "p10": 76.2,
+      "p90": 165.6,
+      "top": [
+        [
+          152,
+          3
+        ],
+        [
+          120,
+          1
+        ],
+        [
+          156,
+          1
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 16,
+      "pct_true": 93.8
+    },
+    "starts_fade_in": {
+      "n": 16,
+      "pct_true": 37.5
+    },
+    "ends_fade_out": {
+      "n": 16,
+      "pct_true": 87.5
+    },
+    "act_markers": {
+      "n": 16,
+      "pct_true": 0.0
+    },
+    "headings": {
+      "n": 16,
+      "median": 149.0,
+      "p10": 37.8,
+      "p90": 209.8,
+      "top": [
+        [
+          67,
+          2
+        ],
+        [
+          160,
+          2
+        ],
+        [
+          199,
+          2
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 15,
+      "median": 1.0,
+      "p10": 0.9882,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "heading_int_period": {
+      "n": 15,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 80.0
+    },
+    "heading_time_of_day": {
+      "n": 15,
+      "median": 0.896,
+      "p10": 0.487,
+      "p90": 1.0,
+      "pct_holds": 20.0
+    },
+    "heading_scene_numbers": {
+      "n": 15,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 40.0
+    },
+    "heading_at_action_col": {
+      "n": 15,
+      "median": 1.0,
+      "p10": 0.5262,
+      "p90": 1.0,
+      "pct_holds": 86.7
+    },
+    "grid_found": {
+      "n": 16,
+      "pct_true": 100.0
+    },
+    "grid_order": {
+      "n": 16,
+      "pct_true": 100.0
+    },
+    "paren_between": {
+      "n": 16,
+      "pct_true": 100.0
+    },
+    "cue_offset": {
+      "n": 16,
+      "median": 22.5,
+      "p10": 20.0,
+      "p90": 28.7,
+      "top": [
+        [
+          26,
+          5
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          22,
+          3
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 16,
+      "median": 16.0,
+      "p10": 14.0,
+      "p90": 22.8,
+      "top": [
+        [
+          14,
+          6
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          15,
+          2
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 16,
+      "median": 10.5,
+      "p10": 10.0,
+      "p90": 14.6,
+      "top": [
+        [
+          10,
+          8
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          11,
+          1
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 16,
+      "median": 0.741,
+      "p10": 0.4244,
+      "p90": 0.9720000000000001,
+      "pct_holds": 25.0
+    },
+    "dialogue_consistency": {
+      "n": 16,
+      "median": 0.758,
+      "p10": 0.4875999999999999,
+      "p90": 1.0,
+      "pct_holds": 43.8
+    },
+    "grid_coverage": {
+      "n": 16,
+      "median": 0.796,
+      "p10": 0.434,
+      "p90": 0.982,
+      "pct_holds": 31.2
+    },
+    "dialogue_width_p90": {
+      "n": 16,
+      "median": 36.0,
+      "p10": 33.4,
+      "p90": 45.3,
+      "top": [
+        [
+          34.0,
+          4
+        ],
+        [
+          36.0,
+          4
+        ],
+        [
+          40.0,
+          3
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 16,
+      "median": 60.0,
+      "p10": 57.0,
+      "p90": 71.2,
+      "top": [
+        [
+          60.0,
+          6
+        ],
+        [
+          61.0,
+          3
+        ],
+        [
+          57.0,
+          2
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 16,
+      "pct_true": 56.2
+    },
+    "uses_os": {
+      "n": 16,
+      "pct_true": 43.8
+    },
+    "uses_oc": {
+      "n": 16,
+      "pct_true": 12.5
+    },
+    "uses_contd": {
+      "n": 16,
+      "pct_true": 100.0
+    },
+    "uses_more": {
+      "n": 16,
+      "pct_true": 87.5
+    },
+    "uses_continued": {
+      "n": 16,
+      "pct_true": 50.0
+    },
+    "transitions": {
+      "n": 16,
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 72.6,
+      "top": [
+        [
+          6,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 16,
+      "median": 0.967,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 56.2
+    },
+    "page_numbers": {
+      "n": 16,
+      "median": 0.9904999999999999,
+      "p10": 0.0,
+      "p90": 0.9964999999999999,
+      "pct_holds": 62.5
+    },
+    "page_number_top": {
+      "n": 11,
+      "median": 1.0,
+      "p10": 0.2,
+      "p90": 1.0,
+      "pct_holds": 90.9
+    },
+    "page_number_period": {
+      "n": 11,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "lines_per_page": {
+      "n": 16,
+      "median": 39.5,
+      "p10": 33.0,
+      "p90": 43.3,
+      "top": [
+        [
+          39,
+          4
+        ],
+        [
+          41.0,
+          3
+        ],
+        [
+          42,
+          2
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 16,
+      "median": 0.607,
+      "p10": 0.0,
+      "p90": 0.8919,
+      "pct_holds": 6.2
+    }
+  },
+  "tool:word": {
+    "scripts": 43,
+    "needs_ocr": 0,
+    "measured": 43,
+    "pages": {
+      "n": 43,
+      "median": 129,
+      "p10": 76.8,
+      "p90": 171.4,
+      "top": [
+        [
+          118,
+          3
+        ],
+        [
+          130,
+          2
+        ],
+        [
+          151,
+          2
+        ]
+      ]
+    },
+    "title_page": {
+      "n": 43,
+      "pct_true": 79.1
+    },
+    "starts_fade_in": {
+      "n": 43,
+      "pct_true": 46.5
+    },
+    "ends_fade_out": {
+      "n": 43,
+      "pct_true": 79.1
+    },
+    "act_markers": {
+      "n": 43,
+      "pct_true": 2.3
+    },
+    "headings": {
+      "n": 43,
+      "median": 128,
+      "p10": 0.0,
+      "p90": 239.8,
+      "top": [
+        [
+          0,
+          6
+        ],
+        [
+          155,
+          3
+        ],
+        [
+          128,
+          2
+        ]
+      ]
+    },
+    "heading_caps": {
+      "n": 37,
+      "median": 1.0,
+      "p10": 0.9907999999999999,
+      "p90": 1.0,
+      "pct_holds": 100.0
+    },
+    "heading_int_period": {
+      "n": 37,
+      "median": 1.0,
+      "p10": 0.994,
+      "p90": 1.0,
+      "pct_holds": 97.3
+    },
+    "heading_time_of_day": {
+      "n": 37,
+      "median": 0.775,
+      "p10": 0.1734,
+      "p90": 0.9802,
+      "pct_holds": 18.9
+    },
+    "heading_scene_numbers": {
+      "n": 37,
+      "median": 0.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 29.7
+    },
+    "heading_at_action_col": {
+      "n": 37,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 75.7
+    },
+    "grid_found": {
+      "n": 43,
+      "pct_true": 93.0
+    },
+    "grid_order": {
+      "n": 43,
+      "pct_true": 93.0
+    },
+    "paren_between": {
+      "n": 38,
+      "pct_true": 97.4
+    },
+    "cue_offset": {
+      "n": 40,
+      "median": 23.0,
+      "p10": 20.0,
+      "p90": 34.0,
+      "top": [
+        [
+          23,
+          9
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          24,
+          4
+        ]
+      ]
+    },
+    "parenthetical_offset": {
+      "n": 38,
+      "median": 18.0,
+      "p10": 14.0,
+      "p90": 24.5,
+      "top": [
+        [
+          20,
+          7
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          14,
+          6
+        ]
+      ]
+    },
+    "dialogue_offset": {
+      "n": 40,
+      "median": 10.5,
+      "p10": 9.0,
+      "p90": 18.8,
+      "top": [
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          9,
+          5
+        ]
+      ]
+    },
+    "cue_consistency": {
+      "n": 40,
+      "median": 0.87,
+      "p10": 0.5641999999999999,
+      "p90": 0.9626999999999999,
+      "pct_holds": 20.0
+    },
+    "dialogue_consistency": {
+      "n": 40,
+      "median": 0.9424999999999999,
+      "p10": 0.5285000000000001,
+      "p90": 1.0,
+      "pct_holds": 45.0
+    },
+    "grid_coverage": {
+      "n": 43,
+      "median": 0.901,
+      "p10": 0.391,
+      "p90": 0.9666,
+      "pct_holds": 27.9
+    },
+    "dialogue_width_p90": {
+      "n": 39,
+      "median": 36.0,
+      "p10": 33.0,
+      "p90": 44.0,
+      "top": [
+        [
+          33.0,
+          7
+        ],
+        [
+          34.0,
+          7
+        ],
+        [
+          41.0,
+          4
+        ]
+      ]
+    },
+    "action_width_p90": {
+      "n": 43,
+      "median": 61.0,
+      "p10": 56.0,
+      "p90": 80.4,
+      "top": [
+        [
+          60.0,
+          7
+        ],
+        [
+          65.0,
+          5
+        ],
+        [
+          56.0,
+          4
+        ]
+      ]
+    },
+    "uses_vo": {
+      "n": 43,
+      "pct_true": 58.1
+    },
+    "uses_os": {
+      "n": 43,
+      "pct_true": 67.4
+    },
+    "uses_oc": {
+      "n": 43,
+      "pct_true": 2.3
+    },
+    "uses_contd": {
+      "n": 43,
+      "pct_true": 60.5
+    },
+    "uses_more": {
+      "n": 43,
+      "pct_true": 39.5
+    },
+    "uses_continued": {
+      "n": 43,
+      "pct_true": 25.6
+    },
+    "transitions": {
+      "n": 43,
+      "median": 18,
+      "p10": 1.0,
+      "p90": 57.0,
+      "top": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "transitions_right_aligned": {
+      "n": 40,
+      "median": 0.9455,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 47.5
+    },
+    "page_numbers": {
+      "n": 43,
+      "median": 0.205,
+      "p10": 0.0,
+      "p90": 0.9975999999999999,
+      "pct_holds": 27.9
+    },
+    "page_number_top": {
+      "n": 24,
+      "median": 1.0,
+      "p10": 0.1665,
+      "p90": 1.0,
+      "pct_holds": 79.2
+    },
+    "page_number_period": {
+      "n": 24,
+      "median": 1.0,
+      "p10": 0.0,
+      "p90": 1.0,
+      "pct_holds": 75.0
+    },
+    "lines_per_page": {
+      "n": 43,
+      "median": 40,
+      "p10": 34.8,
+      "p90": 44.0,
+      "top": [
+        [
+          40,
+          6
+        ],
+        [
+          39.0,
+          6
+        ],
+        [
+          42,
+          5
+        ]
+      ]
+    },
+    "intro_caps": {
+      "n": 39,
+      "median": 0.529,
+      "p10": 0.0,
+      "p90": 0.9030000000000001,
+      "pct_holds": 0.0
+    }
+  }
+}
