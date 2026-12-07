@@ -1,6 +1,6 @@
 /**
  * The nine cut points that split `values` into ten groups, computed like Python's
- * `statistics.quantiles(values, n=10)` so results line up with the Python version.
+ * `statistics.quantiles(values, n=10)`, the method behind the deciles in the Notion report.
  */
 export function deciles(values: number[]): number[] {
   const sorted = [...values].sort((a, b) => a - b);

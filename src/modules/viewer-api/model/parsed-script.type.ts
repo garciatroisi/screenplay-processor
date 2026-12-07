@@ -1,7 +1,7 @@
-import type { Layout } from './layout.type.ts';
-import type { LineKind } from './line-kind.type.ts';
-import type { Scene } from './scene.type.ts';
-import type { ScriptRow } from './script-row.type.ts';
+import type { Layout } from '../../screenplay-parsing/model/layout.type.ts';
+import type { LineKind } from '../../screenplay-parsing/model/line-kind.type.ts';
+import type { Scene } from '../../screenplay-parsing/model/scene.type.ts';
+import type { ScriptRow } from '../../format-study/model/script-row.type.ts';
 
 /** What the UI receives for one dropped PDF. Positions are PDF points, origin top-left. */
 export type ParsedScript = {

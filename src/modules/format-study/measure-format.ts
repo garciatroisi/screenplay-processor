@@ -1,9 +1,10 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { parseScreenplay } from '../screenplay-parsing/utils/parse-screenplay.ts';
 import type { ScriptRow } from './model/script-row.type.ts';
 import { formatSummary } from './utils/format-summary.ts';
-import { analyzePdf } from './utils/analyze-pdf.ts';
+import { identityRow, measureScreenplay } from './utils/measure-screenplay.ts';
 import { summarize } from './utils/summarize.ts';
 import { toCsv } from './utils/to-csv.ts';
 
@@ -19,15 +20,9 @@ for (const name of names) {
   const file = name.replace(/\.pdf$/i, '');
   const data = new Uint8Array(await readFile(join(pdfDir, name)));
   // One broken file shouldn't end a 300-file run; it gets a row that says why it has no numbers.
-  const row = await analyzePdf(data, file).then(
-    (analysis) => analysis.row,
-    (error: unknown): ScriptRow => ({
-      file,
-      kind: /pilot/i.test(name) ? 'tv_pilot' : 'film',
-      tool: 'unknown',
-      needs_ocr: null,
-      error: String(error),
-    }),
+  const row = await parseScreenplay(data).then(
+    (screenplay) => measureScreenplay(file, screenplay),
+    (error: unknown): ScriptRow => ({ ...identityRow(file, 'unknown'), needs_ocr: null, error: String(error) }),
   );
   rows.push(row);
   process.stderr.write('.');

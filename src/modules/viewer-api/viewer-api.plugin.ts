@@ -4,9 +4,11 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import type { Plugin } from 'vite';
 
-import type { Analysis } from './model/analysis.type.ts';
+import type { ScriptRow } from '../format-study/model/script-row.type.ts';
+import { measureScreenplay } from '../format-study/utils/measure-screenplay.ts';
+import type { Screenplay } from '../screenplay-parsing/model/screenplay.type.ts';
+import { parseScreenplay } from '../screenplay-parsing/utils/parse-screenplay.ts';
 import type { ParsedScript } from './model/parsed-script.type.ts';
-import { analyzePdf } from './utils/analyze-pdf.ts';
 
 /** The pdf.js asset folders the browser fetches at run time: image decoders, standard fonts, character maps. */
 const PDFJS_ASSET_PATH = /^\/pdfjs\/(wasm|standard_fonts|cmaps)\/([\w.-]+)$/;
@@ -14,7 +16,7 @@ const PDFJS_DIR = dirname(createRequire(import.meta.url).resolve('pdfjs-dist/pac
 
 /**
  * Serves the parser to the UI from inside Vite's dev server, so `yarn ui` is the only process.
- * Moving to liquid-os means replacing this file with a controller that calls the same `analyzePdf`.
+ * Moving to liquid-os means replacing this file with a controller that calls the same `parseScreenplay`.
  */
 export function screenplayApi(): Plugin {
   return {
@@ -40,9 +42,9 @@ export function screenplayApi(): Plugin {
 
 async function parse(req: IncomingMessage, res: ServerResponse, name: string): Promise<void> {
   const file = name.replace(/\.pdf$/i, '');
-  const analysis = await analyzePdf(new Uint8Array(await readBody(req)), file);
+  const screenplay = await parseScreenplay(new Uint8Array(await readBody(req)));
   res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(toParsedScript(file, analysis)));
+  res.end(JSON.stringify(toParsedScript(file, screenplay, measureScreenplay(file, screenplay))));
 }
 
 /** The folder comes from an allow-list and the file name has no slashes, so nothing outside pdfjs-dist is served. */
@@ -58,7 +60,7 @@ async function readBody(req: IncomingMessage): Promise<Buffer> {
   return Buffer.concat(chunks);
 }
 
-function toParsedScript(file: string, { row, pages, learned, tagged, scenes }: Analysis): ParsedScript {
+function toParsedScript(file: string, { pages, learned, tagged, scenes }: Screenplay, row: ScriptRow): ParsedScript {
   return {
     file,
     row,

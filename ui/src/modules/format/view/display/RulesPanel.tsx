@@ -1,8 +1,8 @@
 import { Check, X } from 'lucide-react';
 
-import { IDENTITY_FIELDS, RATIO_FIELDS, RULE_HOLDS_RATIO } from '@parser/model/constants.ts';
-import type { Cell } from '@parser/model/script-row.type.ts';
-import type { ParsedScript } from '@parser/model/parsed-script.type.ts';
+import { IDENTITY_FIELDS, RATIO_FIELDS, RULE_HOLDS_RATIO } from '@server/modules/format-study/model/constants.ts';
+import type { Cell } from '@server/modules/format-study/model/script-row.type.ts';
+import type { ParsedScript } from '@server/modules/viewer-api/model/parsed-script.type.ts';
 
 import { Tooltip } from '../../../../view/display/Tooltip.tsx';
 import { COLUMNS, KIND_STYLES, RULE_GROUPS } from '../../model/constants.ts';

@@ -1,3 +1,12 @@
+import type { LearnedLayout } from '../../screenplay-parsing/model/learned-layout.type.ts';
+import type { LineKind } from '../../screenplay-parsing/model/line-kind.type.ts';
+import type { Page } from '../../screenplay-parsing/model/page.type.ts';
+import type { TaggedLine } from '../../screenplay-parsing/model/tagged-line.type.ts';
+import type { TextLine } from '../../screenplay-parsing/model/text-line.type.ts';
+import { characterName } from '../../screenplay-parsing/utils/character-name.ts';
+import { isNear } from '../../screenplay-parsing/utils/is-near.ts';
+import { pageBand } from '../../screenplay-parsing/utils/page-band.ts';
+import { roundTo } from '../../screenplay-parsing/utils/round-to.ts';
 import {
   ACT_MARKER,
   ELEMENT_PATTERNS,
@@ -14,18 +23,9 @@ import {
   SCENE_NUMBER,
   TIME_OF_DAY,
 } from '../model/constants.ts';
-import type { LearnedLayout } from '../model/learned-layout.type.ts';
-import type { LineKind } from '../model/line-kind.type.ts';
-import type { Page } from '../model/page.type.ts';
 import type { ScriptRow } from '../model/script-row.type.ts';
-import type { TaggedLine } from '../model/tagged-line.type.ts';
-import type { TextLine } from '../model/text-line.type.ts';
-import { characterName } from './character-name.ts';
 import { deciles } from './deciles.ts';
-import { isNear } from './is-near.ts';
 import { median } from './median.ts';
-import { pageBand } from './page-band.ts';
-import { roundTo } from './round-to.ts';
 
 const SPEECH_KINDS = new Set<LineKind>(['character', 'parenthetical', 'dialogue']);
 

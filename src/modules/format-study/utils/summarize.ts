@@ -1,9 +1,9 @@
+import { roundTo } from '../../screenplay-parsing/utils/round-to.ts';
 import { IDENTITY_FIELDS, MIN_GROUP_SIZE, RATIO_FIELDS, RULE_HOLDS_RATIO } from '../model/constants.ts';
 import type { Cell, ScriptRow } from '../model/script-row.type.ts';
 import type { GroupSummary, MetricSummary, Summary } from '../model/summary.type.ts';
 import { deciles } from './deciles.ts';
 import { median } from './median.ts';
-import { roundTo } from './round-to.ts';
 
 export function summarize(rows: ScriptRow[]): Summary {
   const groups: Record<string, ScriptRow[]> = { all: rows };

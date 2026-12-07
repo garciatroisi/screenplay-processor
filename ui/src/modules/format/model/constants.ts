@@ -1,5 +1,5 @@
-import type { Layout } from '@parser/model/layout.type.ts';
-import type { LineKind } from '@parser/model/line-kind.type.ts';
+import type { Layout } from '@server/modules/screenplay-parsing/model/layout.type.ts';
+import type { LineKind } from '@server/modules/screenplay-parsing/model/line-kind.type.ts';
 
 /** CSS pixels per PDF point. */
 export const PAGE_SCALE = 1.4;
@@ -9,8 +9,7 @@ export const BOX_ASCENT = 0.8;
 export const BOX_DESCENT = 0.25;
 
 /**
- * The revision-page colors of the earlier viewer (viewer_template.html), so the two read the same. Red marks what the
- * parser couldn't place. Descriptions follow the Nicholl format guide (Notion, section 1.5).
+ * Red marks what the parser couldn't place. Descriptions follow the Nicholl format guide (Notion, section 1.5).
  */
 export const KIND_STYLES: Record<LineKind, { label: string; color: string; description: string; example: string }> = {
   scene_heading: {

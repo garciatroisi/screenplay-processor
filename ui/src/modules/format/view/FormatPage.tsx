@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, type DragEvent } from 'react';
 
 import { cn } from '../../../utils/cn.ts';
 
-import type { LineKind } from '@parser/model/line-kind.type.ts';
-import type { Scene } from '@parser/model/scene.type.ts';
+import type { LineKind } from '@server/modules/screenplay-parsing/model/line-kind.type.ts';
+import type { Scene } from '@server/modules/screenplay-parsing/model/scene.type.ts';
 
 import { useParsedScript } from '../service/use-parsed-script.ts';
 import { DropTarget } from './display/DropTarget.tsx';

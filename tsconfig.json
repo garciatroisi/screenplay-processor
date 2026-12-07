@@ -21,7 +21,7 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
 
-    "paths": { "@parser/*": ["./src/*"] }
+    "paths": { "@server/*": ["./src/*"] }
   },
   "include": ["src", "ui", "vite.config.ts", "vitest.config.ts"]
 }

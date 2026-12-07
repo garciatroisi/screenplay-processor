@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "yarn@4.18.0",
   "scripts": {
-    "measure": "node src/measure-format.ts",
+    "measure": "node src/modules/format-study/measure-format.ts",
     "test": "vitest run",
     "typecheck": "tsc",
     "ui": "vite"
