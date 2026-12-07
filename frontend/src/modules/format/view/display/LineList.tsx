@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-import type { LineKind } from '@server/modules/screenplay-parsing/model/line-kind.type.ts';
-import type { ParsedLine } from '@server/modules/viewer-api/model/parsed-script.type.ts';
+import type { LineKind } from '@backend/modules/screenplay-parsing/model/line-kind.type.ts';
+import type { ParsedLine } from '@backend/modules/screenplay-api/model/parsed-script.type.ts';
 
 import { Tooltip } from '../../../../view/display/Tooltip.tsx';
 import { KIND_STYLES } from '../../model/constants.ts';

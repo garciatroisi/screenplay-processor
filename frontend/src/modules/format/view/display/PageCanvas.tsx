@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { getDocumentProxy } from 'unpdf';
 
-import type { Layout } from '@server/modules/screenplay-parsing/model/layout.type.ts';
-import type { LineKind } from '@server/modules/screenplay-parsing/model/line-kind.type.ts';
-import type { ParsedPage } from '@server/modules/viewer-api/model/parsed-script.type.ts';
+import type { Layout } from '@backend/modules/screenplay-parsing/model/layout.type.ts';
+import type { LineKind } from '@backend/modules/screenplay-parsing/model/line-kind.type.ts';
+import type { ParsedPage } from '@backend/modules/screenplay-api/model/parsed-script.type.ts';
 
 import { cn } from '../../../../utils/cn.ts';
 import { BOX_ASCENT, BOX_DESCENT, COLUMNS, KIND_STYLES, PAGE_SCALE } from '../../model/constants.ts';

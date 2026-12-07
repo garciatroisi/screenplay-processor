@@ -2,7 +2,7 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.mjs?url';
 import { useCallback, useEffect, useState } from 'react';
 import { definePDFJSModule, getDocumentProxy } from 'unpdf';
 
-import type { ParsedScript } from '@server/modules/viewer-api/model/parsed-script.type.ts';
+import type { ParsedScript } from '@backend/modules/screenplay-api/model/parsed-script.type.ts';
 
 type PdfDocument = Awaited<ReturnType<typeof getDocumentProxy>>;
 

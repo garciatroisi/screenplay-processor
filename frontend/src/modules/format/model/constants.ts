@@ -1,5 +1,5 @@
-import type { Layout } from '@server/modules/screenplay-parsing/model/layout.type.ts';
-import type { LineKind } from '@server/modules/screenplay-parsing/model/line-kind.type.ts';
+import type { Layout } from '@backend/modules/screenplay-parsing/model/layout.type.ts';
+import type { LineKind } from '@backend/modules/screenplay-parsing/model/line-kind.type.ts';
 
 /** CSS pixels per PDF point. */
 export const PAGE_SCALE = 1.4;

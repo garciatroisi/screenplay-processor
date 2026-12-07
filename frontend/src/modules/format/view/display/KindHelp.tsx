@@ -1,4 +1,4 @@
-import type { LineKind } from '@server/modules/screenplay-parsing/model/line-kind.type.ts';
+import type { LineKind } from '@backend/modules/screenplay-parsing/model/line-kind.type.ts';
 
 import { KIND_STYLES } from '../../model/constants.ts';
 

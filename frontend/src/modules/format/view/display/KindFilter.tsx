@@ -1,5 +1,5 @@
-import type { LineKind } from '@server/modules/screenplay-parsing/model/line-kind.type.ts';
-import type { ParsedScript } from '@server/modules/viewer-api/model/parsed-script.type.ts';
+import type { LineKind } from '@backend/modules/screenplay-parsing/model/line-kind.type.ts';
+import type { ParsedScript } from '@backend/modules/screenplay-api/model/parsed-script.type.ts';
 
 import { cn } from '../../../../utils/cn.ts';
 import { Tooltip } from '../../../../view/display/Tooltip.tsx';

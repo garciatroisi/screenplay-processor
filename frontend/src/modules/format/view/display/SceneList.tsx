@@ -1,4 +1,4 @@
-import type { Scene } from '@server/modules/screenplay-parsing/model/scene.type.ts';
+import type { Scene } from '@backend/modules/screenplay-parsing/model/scene.type.ts';
 
 import { cn } from '../../../../utils/cn.ts';
 

@@ -347,6 +347,40 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@screenplay/backend@workspace:backend":
+  version: 0.0.0-use.local
+  resolution: "@screenplay/backend@workspace:backend"
+  dependencies:
+    "@types/node": "npm:^24.13.3"
+    typescript: "npm:~5.9.3"
+    unpdf: "npm:^1.8.0"
+    vite: "npm:^8.3.8"
+    vitest: "npm:^5.1.1"
+  languageName: unknown
+  linkType: soft
+
+"@screenplay/frontend@workspace:frontend":
+  version: 0.0.0-use.local
+  resolution: "@screenplay/frontend@workspace:frontend"
+  dependencies:
+    "@tailwindcss/vite": "npm:^4.3.3"
+    "@types/node": "npm:^24.13.3"
+    "@types/react": "npm:^19.3.0"
+    "@types/react-dom": "npm:^19.3.0"
+    "@vitejs/plugin-react": "npm:^6.3.0"
+    clsx: "npm:^2.1.1"
+    framer-motion: "npm:^13.4.0"
+    lucide-react: "npm:^1.47.0"
+    pdfjs-dist: "npm:~6.4.299"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    tailwind-merge: "npm:^3.7.0"
+    tailwindcss: "npm:^4.3.3"
+    typescript: "npm:~5.9.3"
+    vite: "npm:^8.3.8"
+  languageName: unknown
+  linkType: soft
+
 "@tailwindcss/node@npm:4.3.5":
   version: 4.3.5
   resolution: "@tailwindcss/node@npm:4.3.5"
@@ -1146,27 +1180,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"screenplay-format@workspace:.":
+"screenplay-processor@workspace:.":
   version: 0.0.0-use.local
-  resolution: "screenplay-format@workspace:."
-  dependencies:
-    "@tailwindcss/vite": "npm:^4.3.3"
-    "@types/node": "npm:^24.13.3"
-    "@types/react": "npm:^19.3.0"
-    "@types/react-dom": "npm:^19.3.0"
-    "@vitejs/plugin-react": "npm:^6.3.0"
-    clsx: "npm:^2.1.1"
-    framer-motion: "npm:^13.4.0"
-    lucide-react: "npm:^1.47.0"
-    pdfjs-dist: "npm:~6.4.299"
-    react: "npm:^19.3.1"
-    react-dom: "npm:^19.3.1"
-    tailwind-merge: "npm:^3.7.0"
-    tailwindcss: "npm:^4.3.3"
-    typescript: "npm:~5.9.3"
-    unpdf: "npm:^1.8.0"
-    vite: "npm:^8.3.8"
-    vitest: "npm:^5.1.1"
+  resolution: "screenplay-processor@workspace:."
   languageName: unknown
   linkType: soft
 
