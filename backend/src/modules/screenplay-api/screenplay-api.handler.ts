@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 
 import type { ScriptRow } from '../format-study/model/script-row.type.ts';
 import { measureScreenplay } from '../format-study/utils/measure-screenplay.ts';
+import { buildChunks } from '../screenplay-chunking/utils/build-chunks.ts';
 import type { Screenplay } from '../screenplay-parsing/model/screenplay.type.ts';
 import { parseScreenplay } from '../screenplay-parsing/utils/parse-screenplay.ts';
 import type { ParsedScript } from './model/parsed-script.type.ts';
@@ -20,12 +21,14 @@ async function readBody(req: IncomingMessage): Promise<Buffer> {
   return Buffer.concat(chunks);
 }
 
-function toParsedScript(file: string, { pages, learned, tagged, scenes }: Screenplay, row: ScriptRow): ParsedScript {
+function toParsedScript(file: string, screenplay: Screenplay, row: ScriptRow): ParsedScript {
+  const { pages, learned, tagged, scenes } = screenplay;
   return {
     file,
     row,
     layout: learned?.layout ?? null,
     scenes: scenes ?? [],
+    chunks: buildChunks(screenplay),
     pages: pages.map((page, i) => ({
       width: page.width,
       height: page.height,

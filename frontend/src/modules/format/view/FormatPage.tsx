@@ -8,6 +8,7 @@ import type { LineKind } from '@backend/modules/screenplay-parsing/model/line-ki
 import type { Scene } from '@backend/modules/screenplay-parsing/model/scene.type.ts';
 
 import { useParsedScript } from '../service/use-parsed-script.ts';
+import { ChunkList } from './display/ChunkList.tsx';
 import { DropTarget } from './display/DropTarget.tsx';
 import { KindBrowser } from './display/KindBrowser.tsx';
 import { KindFilter } from './display/KindFilter.tsx';
@@ -16,12 +17,13 @@ import { PageCanvas } from './display/PageCanvas.tsx';
 import { RulesPanel } from './display/RulesPanel.tsx';
 import { SceneList } from './display/SceneList.tsx';
 
-type Tab = 'lines' | 'types' | 'scenes';
+type Tab = 'lines' | 'types' | 'scenes' | 'chunks';
 
 const TABS: [Tab, string][] = [
   ['lines', 'This page'],
   ['types', 'By type'],
   ['scenes', 'Scenes'],
+  ['chunks', 'Chunks'],
 ];
 
 /**
@@ -171,7 +173,11 @@ export function FormatPage() {
                   className={cn('flex-1 py-2', tab === name ? 'border-b-2 border-main-text font-semibold' : 'text-secondary-text')}
                   onClick={() => setTab(name)}
                 >
-                  {name === 'scenes' ? `${label} (${state.script.scenes.length})` : label}
+                  {name === 'scenes'
+                    ? `${label} (${state.script.scenes.length})`
+                    : name === 'chunks'
+                      ? `${label} (${state.script.chunks.filter((chunk) => chunk.chunkType === 'passage').length})`
+                      : label}
                 </button>
               ))}
             </div>
@@ -187,8 +193,10 @@ export function FormatPage() {
               </>
             ) : tab === 'types' ? (
               <KindBrowser script={state.script} onOpen={openLine} />
-            ) : (
+            ) : tab === 'scenes' ? (
               <SceneList scenes={state.script.scenes} pageIndex={pageIndex} onOpen={openScene} />
+            ) : (
+              <ChunkList chunks={state.script.chunks} scenes={state.script.scenes} onOpenScene={openScene} />
             )}
           </aside>
         </div>
